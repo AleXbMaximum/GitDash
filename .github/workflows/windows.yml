@@ -28,6 +28,12 @@ jobs:
       - name: Package GitDash and the matching engine
         shell: cmd
         run: call builder.bat package
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: GitDash-windows-x64
+          path: tools/builder/out/installers/*-setup.exe
+          if-no-files-found: error
+          compression-level: 0
       - name: Verify the installed binaries on the runner
         shell: pwsh
         run: |
@@ -37,11 +43,8 @@ jobs:
           $dest = Join-Path $env:RUNNER_TEMP 'InstallTest'
           $installer = Start-Process -FilePath $setup[0].FullName -ArgumentList "/S /D=$dest" -PassThru -Wait
           if ($installer.ExitCode -ne 0) { throw 'Silent install failed' }
-          foreach ($name in 'GitDash.exe', 'gitdash-engine.exe') {
-            $installed = Get-FileHash (Join-Path $dest $name)
-            $built = Get-FileHash "app/src-tauri/target/release/$name"
-            if ($installed.Hash -ne $built.Hash) { throw "Installed $name differs from the build" }
-          }
+          node tools/builder/package/verify-windows.mjs app/src-tauri/target/release "$dest"
+          if ($LASTEXITCODE -ne 0) { throw 'Unexpected executable payload' }
           $license = Get-FileHash (Join-Path $dest 'LICENSE.txt')
           if ($license.Hash -ne (Get-FileHash LICENSE).Hash) { throw 'License differs' }
           $notices = Get-FileHash (Join-Path $dest 'THIRD_PARTY_NOTICES.txt')
@@ -49,12 +52,6 @@ jobs:
           & "$dest/gitdash-engine.exe" --help
           if ($LASTEXITCODE -ne 0) { throw 'Installed engine failed' }
           Get-FileHash $setup[0].FullName | Format-List
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
-        with:
-          name: GitDash-windows-x64
-          path: tools/builder/out/installers/*-setup.exe
-          if-no-files-found: error
-          compression-level: 0
       - name: Check the installed app in an isolated workspace
         shell: pwsh
         run: ./tools/builder/package/windows-smoke.ps1
