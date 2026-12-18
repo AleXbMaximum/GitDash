@@ -72,9 +72,16 @@ Batch operations never force-push, merge or rebase. Pinned repositories can stay
 
 ## Organize a larger workspace
 
-Group by account or folder, pin frequently used repositories, and save workspaces. Switch between List and Cards without losing selections. The screenshots show the macOS app with sample repositories.
+Group by account or folder, pin frequently used repositories, and save workspaces. Switch between List and Cards without losing selections. The List, Details and Cards screenshots show the macOS app with sample repositories.
 
 ![The same nine repositories in Cards view, with separate groups for two teams](docs/screenshots/cards.png)
+
+<details>
+<summary>See GitDash on Windows</summary>
+
+![GitDash on Windows showing nine sample repositories and their batch action counts](docs/screenshots/windows.png)
+
+</details>
 
 - **Find a repository** with ⌘F on macOS or Ctrl+F on Windows. Search by path, remote or branch. [All keyboard shortcuts](docs/guide.md#keyboard-shortcuts)
 - **Work in context** with stashes, worktrees, a terminal and optional coding agents. Agent providers require separate setup. [Terminal and agents](docs/guide.md#terminal-and-agents)
