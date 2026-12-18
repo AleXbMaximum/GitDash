@@ -11,7 +11,8 @@ const { version } = config;
 if (process.platform !== "win32" || process.arch !== "x64") {
   throw new Error("The Windows package requires an x64 Windows host.");
 }
-if (!/^\d+\.\d+\.\d+$/.test(version) || config.productName !== "GitDash") {
+if (!/^\d+\.\d+\.\d+$/.test(version) || config.productName !== "GitDash" ||
+    JSON.parse(readFileSync(join(app, "package.json"), "utf8")).version !== version) {
   throw new Error("Unexpected product name or release version.");
 }
 const env = { ...process.env };
