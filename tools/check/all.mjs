@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// The one local gate before a change is done, since there is no CI: the engine, the workspace,
+// The optional full local suite covers the engine, the workspace,
 // both interfaces and the surface ledger. The Swift steps need Xcode and run only on macOS; the
 // ledger check reads source text and runs everywhere. Every step runs even after one fails, so a
 // single pass names every failure.
