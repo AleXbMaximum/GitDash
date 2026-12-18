@@ -1,0 +1,71 @@
+/* The horizontal scroller belongs to each file body rather than any surrounding pane, so a
+   wide patch never carries adjacent headers or preview chrome off-screen with it. */
+.diff-body {
+  overflow-x: auto;
+  background: var(--material-content);
+}
+
+/* A one-line stand-in where a body would be: binary, empty/special New file, or no text. */
+.diff-note {
+  padding: var(--space-md) var(--space-lg);
+  border: 1px solid var(--border-soft);
+  background: var(--material-content);
+  font-size: var(--font-size-sm);
+  color: var(--text-2);
+}
+
+.diff {
+  width: max-content;
+  min-width: 100%;
+  padding: var(--space-md) 0;
+  font-family: var(--mono);
+  font-size: var(--font-size-xs);
+  line-height: 1.5;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.diff-line {
+  padding: 0 var(--space-lg);
+  white-space: pre;
+}
+
+.diff-hunk {
+  color: var(--c-purple);
+  border-top: 1px solid var(--border-soft);
+  border-bottom: 1px solid var(--border-soft);
+  background: var(--material-content);
+  background: color-mix(in srgb, var(--c-purple) 10%, transparent);
+}
+
+.diff-add {
+  color: var(--c-green);
+  background: var(--material-content);
+  background: color-mix(in srgb, var(--c-green) 12%, transparent);
+}
+
+.diff-del {
+  color: var(--c-red);
+  background: var(--material-content);
+  background: color-mix(in srgb, var(--c-red) 12%, transparent);
+}
+
+.diff-truncated {
+  padding: var(--space-sm) var(--space-lg) 0;
+  border: 1px solid var(--border-soft);
+  background: var(--material-content);
+  font-family: var(--font);
+  color: var(--c-orange);
+}
+
+@media (max-height: 620px) {
+  .diff {
+    padding-top: var(--space-sm);
+    font-size: var(--font-size-xs);
+    line-height: 1.5;
+  }
+
+  .diff-line {
+    min-height: 17px;
+  }
+}

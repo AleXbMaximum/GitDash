@@ -1,0 +1,78 @@
+/* Visual states owned by the shared feedback components. */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 18px;
+  padding: 1px 5px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  flex: none;
+  color: var(--badge);
+  /* A status tint, not a second control boundary inside the surface that owns it. */
+  background: var(--material-content-raised);
+  background: color-mix(in srgb, var(--badge) 12%, var(--material-content-raised));
+}
+
+.badge-blue { --badge: var(--c-blue); }
+.badge-orange { --badge: var(--c-orange); }
+.badge-teal { --badge: var(--c-teal); }
+.badge-indigo { --badge: var(--c-indigo); }
+.badge-green { --badge: var(--c-green); }
+.badge-red { --badge: var(--c-red); }
+.badge-purple { --badge: var(--c-purple); }
+.badge-gray { --badge: var(--text-2); }
+
+.placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-md);
+  height: 100%;
+  padding: 24px;
+  text-align: center;
+  color: var(--text-2);
+}
+
+.placeholder-icon {
+  color: var(--text-2);
+}
+
+.placeholder-title {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-1);
+}
+
+.placeholder-desc {
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  max-width: 420px;
+  /* These carry lists — the paths an executable was looked for in, the reason a load failed.
+     Collapsing them into one run-on line is what makes such a message unreadable. */
+  white-space: pre-line;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.placeholder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-md);
+  margin-top: var(--space-xs);
+}
+
+@media (prefers-contrast: more) {
+  .badge {
+    border: 1px solid currentColor;
+    border-color: currentColor;
+    background: var(--material-content-raised);
+  }
+}

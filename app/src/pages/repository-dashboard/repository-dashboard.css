@@ -1,0 +1,191 @@
+/* Page-owned window shell: application frame, edge-to-edge navigation, root summary, and search. */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 840px;
+  max-width: 1440px;
+  height: 100%;
+  margin-inline: auto;
+  /* The visual-language root paints one opaque window canvas; content and chrome establish
+     their own boundaries without adding a second inset frame around the application. */
+  background: transparent;
+}
+
+/* The window controls stay native. This is the single opaque toolbar beneath them. */
+.header {
+  position: relative;
+  z-index: var(--layer-toolbar);
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: 42px;
+  flex: none;
+  padding: var(--space-xs) var(--space-xl);
+  border: 0;
+  border-bottom: var(--hairline) solid var(--border-soft);
+  border-radius: 0;
+  background: var(--material-content-raised);
+  box-shadow: none;
+}
+
+/* An enabled background check is state, not a second floating control surface. */
+.header .icon-btn-on {
+  border-color: transparent;
+  background: transparent;
+  color: var(--accent);
+}
+
+.header :is(.btn, .icon-btn, .mini):active:not(:disabled) {
+  transform: none;
+}
+
+.header > .icon-muted {
+  width: 14px;
+  min-width: 14px;
+  max-width: 14px;
+  flex: none;
+}
+
+.header > .icon-btn {
+  width: var(--control-height-small);
+  min-width: var(--control-height-small);
+  max-width: var(--control-height-small);
+  flex: none;
+}
+
+/* Rescan and Scanning share one fixed command slot, so its transient verb cannot move search. */
+.header > .btn.btn-small {
+  width: 96px;
+  min-width: 96px;
+  max-width: 96px;
+  flex: none;
+}
+
+.header-scope {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  flex: 0 1 220px;
+  min-width: 112px;
+  max-width: 220px;
+}
+
+.header-title {
+  white-space: nowrap;
+  font-size: var(--font-size-md);
+  font-weight: 650;
+  line-height: 15px;
+  letter-spacing: -0.01em;
+}
+
+.root-path {
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-2);
+  direction: ltr;
+  font-family: var(--mono);
+  font-size: var(--font-size-xs);
+  text-align: left;
+  text-overflow: ellipsis;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: clamp(180px, 24vw, 240px);
+  min-width: 180px;
+  max-width: 240px;
+  min-height: 28px;
+  flex: none;
+  padding: 3px 7px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--material-sunken);
+  transition:
+    background var(--motion-fast),
+    border-color var(--motion-fast),
+    box-shadow var(--motion-fast);
+}
+
+/* The inner input clears its own outline, so the ring belongs to the box the user sees. */
+.search:focus-within {
+  background: var(--material-raised);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+  outline: 1px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.search input {
+  width: 100%;
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: var(--font-size-sm);
+}
+
+.search > .icon-muted {
+  width: 12px;
+  min-width: 12px;
+  max-width: 12px;
+  flex: none;
+}
+
+.search > .mini {
+  width: 22px;
+  min-width: 22px;
+  max-width: 22px;
+  flex: none;
+}
+
+/* What the last scan declined to look at, beside the scope it declined it within. */
+.scan-note {
+  flex: 0 1 240px;
+  min-width: 64px;
+  max-width: 240px;
+  overflow: hidden;
+  color: var(--text-3);
+  font-size: var(--font-size-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) {
+  .header {
+    gap: var(--space-sm);
+    padding-right: var(--space-md);
+  }
+
+  .root-path {
+    max-width: 100%;
+  }
+
+  .search {
+    width: clamp(180px, 24vw, 210px);
+    max-width: 210px;
+  }
+}
+
+@media (max-height: 620px) {
+  .app {
+    padding: 0;
+  }
+
+  .header {
+    min-height: 38px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+  }
+}

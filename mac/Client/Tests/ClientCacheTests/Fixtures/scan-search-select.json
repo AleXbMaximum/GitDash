@@ -1,0 +1,14 @@
+{
+  "revision": 5,
+  "groups": [
+    {
+      "title": "github.com/ada",
+      "paths": [
+        "/code/beacon"
+      ]
+    }
+  ],
+  "search": "beacon",
+  "selected": [],
+  "selection": "Selected 0 / 1"
+}

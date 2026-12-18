@@ -1,0 +1,45 @@
+[package]
+name = "gitdash"
+version = "2.0.0"
+edition = "2021"
+description = "Recursively scan and manage git repositories in bulk — the engine behind GitDash.app, and a standalone CLI"
+
+[lib]
+# The desktop clients read the request and record types without copying them; only
+# `gitdash`'s own `main` runs the engine in-process.
+name = "gitdash_core"
+path = "src/lib.rs"
+
+[[bin]]
+name = "gitdash"
+path = "src/main.rs"
+
+# Zero dependencies is deliberate: this binary has to cargo build directly on a machine
+# with nothing but Rust and git installed — no network, no cmake, no C toolchain. The price
+# is infrastructure kept and audited here, including the hand-written JSON writer (json.rs)
+# and standard-library thread pool (pool.rs); what it buys is a compact static artifact that
+# cannot be broken by an upstream runtime crate.
+[dependencies]
+# The first exception, and an **optional** one: ts-rs does nothing but export the repository
+# and inspection contract shapes that go out to the GUI as TypeScript. It does not enter the artifact —
+# `cargo build --release` does not enable the ts feature, so the crate is not even
+# downloaded. Only `npm run bindings` ever uses it.
+ts-rs = { version = "12", optional = true }
+# The second optional exception, off by default for the same reason: serde derives for the
+# same exported records, so a native client that links this crate reads and writes exactly
+# the JSON `to_json()` produces instead of re-declaring it.
+serde = { version = "1", features = ["derive"], optional = true }
+
+[dev-dependencies]
+# Parses `to_json()` output in the `wire` contract test; never part of a normal build.
+serde_json = "1"
+
+[features]
+ts = ["dep:ts-rs"]
+wire = ["dep:serde"]
+
+[profile.release]
+opt-level = 2
+lto = true
+strip = true
+codegen-units = 1

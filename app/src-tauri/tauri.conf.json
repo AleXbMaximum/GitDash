@@ -1,0 +1,55 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "GitDash",
+  "version": "2.0.0",
+  "identifier": "io.github.alexbmaximum.GitDash",
+  "build": {
+    "beforeDevCommand": "npm run vite:dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run vite:build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "withGlobalTauri": false,
+    "windows": [
+      {
+        "title": "GitDash",
+        "width": 1100,
+        "height": 700,
+        "minWidth": 840,
+        "maxWidth": 1440,
+        "minHeight": 520,
+        "resizable": true,
+        "center": true,
+        "decorations": true,
+        "dragDropEnabled": true,
+        "theme": "Dark"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.ico"
+    ],
+    "category": "DeveloperTool",
+    "externalBin": ["binaries/gitdash-engine"],
+    "resources": { "../../THIRD_PARTY_NOTICES.txt": "THIRD_PARTY_NOTICES.txt" },
+    "copyright": "Copyright © 2026 GitDash contributors",
+    "publisher": "AleXbMaximum",
+    "shortDescription": "Manage local git repositories in bulk",
+    "longDescription": "Scan every git repository under a folder, group them, and pull or push in bulk.",
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  }
+}

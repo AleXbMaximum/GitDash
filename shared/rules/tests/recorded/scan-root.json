@@ -1,0 +1,31 @@
+{
+  "source": "app/src/entities/repository/model/scan-root.ts",
+  "cases": [
+    {"fn":"isUnderScanRoot","name":"child of the root","args":["/code/x",["/code"]],"result":true},
+    {"fn":"isUnderScanRoot","name":"the root itself","args":["/code",["/code"]],"result":true},
+    {"fn":"isUnderScanRoot","name":"sibling sharing a name prefix","args":["/CodeArchive/x",["/Code"]],"result":false},
+    {"fn":"isUnderScanRoot","name":"sibling sharing a prefix, lowercase","args":["/codearchive/x",["/code"]],"result":false},
+    {"fn":"isUnderScanRoot","name":"deeply nested","args":["/code/a/b/c/d",["/code"]],"result":true},
+    {"fn":"isUnderScanRoot","name":"no roots","args":["/code/x",[]],"result":false},
+    {"fn":"isUnderScanRoot","name":"second root matches","args":["/other/x",["/code","/other"]],"result":true},
+    {"fn":"isUnderScanRoot","name":"none of several roots","args":["/elsewhere/x",["/code","/other"]],"result":false},
+    {"fn":"isUnderScanRoot","name":"case is folded","args":["/CODE/X",["/code"]],"result":true},
+    {"fn":"isUnderScanRoot","name":"root spelled with different case","args":["/code/x",["/Code"]],"result":true},
+    {"fn":"isUnderScanRoot","name":"windows root against a git path","args":["c:/code/x",["C:\\Code"]],"result":true},
+    {"fn":"isUnderScanRoot","name":"windows path against a posix style root","args":["C:\\Code\\x",["c:/code"]],"result":true},
+    {"fn":"isUnderScanRoot","name":"windows sibling prefix","args":["C:\\CodeArchive\\x",["C:\\Code"]],"result":false},
+    {"fn":"isUnderScanRoot","name":"unc path","args":["\\\\server\\share\\x",["//server/share"]],"result":true},
+    {"fn":"isUnderScanRoot","name":"path with spaces","args":["/my code/some repo",["/my code"]],"result":true},
+    {"fn":"isUnderScanRoot","name":"trailing slash on the path","args":["/code/x/",["/code"]],"result":true},
+    {"fn":"isUnderScanRoot","name":"trailing slash on the path equal to the root","args":["/code/",["/code"]],"result":true},
+    {"fn":"isUnderScanRoot","name":"trailing slash on the root","args":["/code/x",["/code/"]],"result":false},
+    {"fn":"isUnderScanRoot","name":"trailing backslash on the root","args":["C:/code/x",["C:\\code\\"]],"result":false},
+    {"fn":"isUnderScanRoot","name":"empty root matches every absolute path","args":["/code/x",[""]],"result":true},
+    {"fn":"isUnderScanRoot","name":"empty path","args":["",["/code"]],"result":false},
+    {"fn":"isUnderScanRoot","name":"empty path and empty root","args":["",[""]],"result":true},
+    {"fn":"isUnderScanRoot","name":"root of the filesystem","args":["/code/x",["/"]],"result":false},
+    {"fn":"isUnderScanRoot","name":"non-ASCII folded","args":["/代码/ÄÖ/x",["/代码/äö"]],"result":true},
+    {"fn":"isUnderScanRoot","name":"parent is not under a child root","args":["/code",["/code/x"]],"result":false},
+    {"fn":"isUnderScanRoot","name":"dot segments are not resolved","args":["/code/../etc",["/code"]],"result":true}
+  ]
+}

@@ -1,0 +1,116 @@
+/* The change-tree vocabulary: one row per path, its status letter, and the directory rows
+   above it. The tone suffix on .change-code comes from Rust for the working tree
+   (`gitdash_rules::change`) and from `fileStatusTone` in entities/change/model/change.ts for
+   stash and history files; all of them render it here. */
+.change {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: 3px var(--space-xl);
+  min-width: 0;
+  transition:
+    background var(--motion-fast),
+    color var(--motion-fast);
+}
+
+.change:hover {
+  background: var(--material-control-hover);
+}
+
+.change-active {
+  background: var(--accent-soft);
+  color: var(--text-1);
+}
+
+.change-code {
+  font-family: var(--mono);
+  font-size: var(--font-size-xs);
+  width: calc(2ch + 8px);
+  padding: 1px var(--space-xs);
+  border: 1px solid var(--border-soft);
+  border-radius: 3px;
+  flex: none;
+  text-align: center;
+  color: var(--change);
+  background: var(--material-content);
+  background: color-mix(in srgb, var(--change) 18%, transparent);
+}
+
+.change-new,
+.change-added { --change: var(--c-green); }
+.change-deleted { --change: var(--c-red); }
+.change-conflict { --change: var(--c-red); }
+.change-renamed { --change: var(--c-blue); }
+.change-modified { --change: var(--c-orange); }
+.change-copied { --change: var(--c-orange); }
+
+.change-file {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.change-name {
+  font-family: var(--mono);
+  font-size: var(--font-size-sm);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* A directory row of the change tree. Navigation rather than a decision — the file rows
+   beneath are what gets read — so it sits a step quieter, but never below 10px */
+.change-dir {
+  gap: 5px;
+  color: var(--text-2);
+}
+
+.change-dir:hover {
+  background: transparent;
+}
+
+/* A working-tree directory has actions even though it is still a synthetic grouping row. */
+.change-dir-action {
+  cursor: context-menu;
+}
+
+.change-dir-action:hover,
+.change-dir-action:focus-visible {
+  background: var(--material-control-hover);
+}
+
+.change-dir-icon {
+  flex: none;
+}
+
+.change-dir-name {
+  font-family: var(--mono);
+  font-size: var(--font-size-xs);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.change-type {
+  --change: var(--c-indigo);
+}
+
+.change-label {
+  font-size: var(--font-size-xs);
+  color: var(--text-2);
+}
+
+@media (max-height: 620px) {
+  .change {
+    min-height: 30px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .change {
+    transition: none;
+  }
+}

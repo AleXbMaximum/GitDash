@@ -1,0 +1,21 @@
+[package]
+name = "gitdash-client"
+description = "GitDash's state and use cases, behind ports; no framework, process or network"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+gitdash_core.workspace = true
+gitdash-rules.workspace = true
+futures-channel.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+specta = { workspace = true, features = ["derive"] }
+specta-typescript.workspace = true
+uniffi = { workspace = true, optional = true }
+url.workspace = true
+
+[features]
+# Derives for the Mac app's binding, which `mac/bridge` turns on. The Windows app never compiles them.
+uniffi = ["dep:uniffi", "gitdash-rules/uniffi"]

@@ -1,0 +1,12 @@
+{
+  "id": 1003,
+  "owner": { "login": "octocat" },
+  "name": "gitdash-demo",
+  "full_name": "octocat/gitdash-demo",
+  "html_url": "https://github.com/octocat/gitdash-demo",
+  "ssh_url": "git@evil.example:octocat/gitdash-demo.git",
+  "clone_url": "https://github.com/octocat/gitdash-demo.git",
+  "private": false,
+  "visibility": "public",
+  "size": 0
+}

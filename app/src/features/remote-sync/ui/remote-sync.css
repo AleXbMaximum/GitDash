@@ -1,0 +1,111 @@
+/* The body of a fetched Push or Sync plan — see PlanSummary. */
+
+.plan-note {
+  margin: 0 0 var(--space-xl);
+  color: var(--text-1);
+  font-size: var(--font-size-md);
+  line-height: 1.35;
+}
+
+/* The only part of the plan that scrolls. `-2px / +2px` so a focus ring or the coloured rule
+   at the very edge of a row is not shaved off by the clip. */
+.plan-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-left: -2px;
+  padding-left: var(--space-2xs);
+  overflow-y: auto;
+}
+
+.plan-section + .plan-section {
+  margin-top: 14px;
+}
+
+.plan-section-title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+  margin: 0 0 var(--space-sm);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.plan-count {
+  font-weight: 400;
+  color: var(--text-3);
+}
+
+.plan-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The coloured rule is what tells the three groups apart once a heading is dropped, so it
+   carries the same meaning the heading did rather than decorating it. */
+.plan-row {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 1px 9px;
+  border: 0;
+  border-left: 3px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  background: var(--material-content);
+}
+
+.plan-section-write .plan-row { border-left-color: var(--accent); }
+.plan-section-blocked .plan-row { border-left-color: var(--c-orange); }
+
+.plan-row-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-xl);
+  color: var(--text-1);
+  font-size: var(--font-size-md);
+  line-height: 1.35;
+}
+
+.plan-row-name {
+  font-family: var(--mono);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* The count you check before pressing, so it does not wrap away from its repository. */
+.plan-row-fact {
+  white-space: nowrap;
+}
+
+.plan-row-detail {
+  font-family: var(--mono);
+  font-size: var(--font-size-xs);
+  line-height: 1.35;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
+.plan-foot {
+  flex: none;
+  margin: 14px 0 0;
+  font-size: var(--font-size-xs);
+  line-height: 1.35;
+  color: var(--text-2);
+}
+
+@media (max-width: 680px) {
+  .plan-row-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--space-2xs);
+  }
+
+  .plan-row-fact {
+    white-space: normal;
+  }
+}

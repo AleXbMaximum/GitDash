@@ -1,0 +1,135 @@
+/* --------------------------------------------------------- shared panes -- */
+
+/* min-width beside min-height, and in the dock it is load-bearing. A flex item's automatic
+   minimum size is its content's, so one long tool line in the agent's transcript pushed the
+   whole pane wider than the dock holding it — by however long that line was — and the sheet
+   clips, so the composer's right border and its Send button were laid out off the screen.
+   It also restores the ellipsis on .agent-step-target: that line truncates only when the row
+   it sits in is over-constrained, and until now the row grew instead. */
+.pane {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--material-content);
+}
+
+.pane-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex: none;
+  min-height: 30px;
+  padding: var(--space-xs) var(--space-xl);
+  background: var(--material-content);
+  border-bottom: 1px solid var(--border-soft);
+  font-size: var(--font-size-sm);
+  line-height: 16px;
+}
+
+.pane-title-text {
+  font-weight: 600;
+}
+
+/* A sentence under a section header, for a section whose name states a condition rather
+   than an act — Conflicts says what these files are, not what to do about them. Dim and
+   small so it reads as guidance rather than as another row. */
+.pane-note {
+  flex: none;
+  padding: var(--space-xs) var(--space-xl) 5px;
+  border-bottom: 1px solid var(--border-soft);
+  background: var(--material-content);
+  color: var(--text-2);
+  font-size: var(--font-size-xs);
+  line-height: 15px;
+}
+
+/* The pane's title, when the title is also a choice.
+   It has to read as the heading it replaced — same weight, same colour — rather than as a
+   control dropped into the bar, because what it names is what the pane is about. Every other
+   Menu in this window passes a class for its trigger; without one the button falls back to the
+   browser's own chrome, which is a light pill with washed-out text that fails the contrast
+   floor in dark mode and reads as disabled. */
+.pane-title-menu {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  /* Pulled back by its own padding so the label still starts where a plain title would. */
+  margin-left: -6px;
+  min-height: 24px;
+  padding: var(--space-2xs) var(--space-sm);
+  border: none;
+  border-radius: 5px;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text-1);
+  cursor: pointer;
+}
+
+.pane-title-menu:hover:not(:disabled) {
+  background: var(--material-control-hover);
+}
+
+.pane-title-menu:active:not(:disabled) {
+  background: var(--material-control-pressed);
+}
+
+.pane-title-menu:disabled {
+  color: var(--text-3);
+  cursor: default;
+}
+
+/* The affordance, not the name. Genuine accompaniment, so it takes --text-3. */
+.pane-title-caret {
+  color: var(--text-3);
+}
+
+.pane-count {
+  font-size: var(--font-size-xs);
+  color: var(--text-2);
+}
+
+.pane-suffix {
+  font-size: var(--font-size-xs);
+  color: var(--text-2);
+}
+
+.pane-churn {
+  font-family: var(--mono);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  color: var(--text-2);
+  flex: none;
+}
+
+.pane-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.source-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.source-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex: none;
+  min-height: 30px;
+  padding: 3px var(--space-xl);
+  border-bottom: 1px solid var(--border-soft);
+  background: var(--material-content);
+}
+
+.source-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}

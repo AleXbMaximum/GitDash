@@ -1,0 +1,81 @@
+/* Windows native-shell delta.
+ *
+ * Windows inherits the complete portable flat interface. This file contains only real native-shell
+ * compatibility: named font fallbacks, non-overlay scrollbar treatment, and forced-colour
+ * behavior. No value here is consumed by shared presentation code. */
+
+:root[data-platform="windows"][data-native-shell="windows"] {
+  --font: system-ui, "Segoe UI Variable Text", "Segoe UI", sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", "Cascadia Code", Consolas, monospace;
+}
+
+:root[data-platform="windows"][data-native-shell="windows"] ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+:root[data-platform="windows"][data-native-shell="windows"] ::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border: 2px solid transparent;
+  border-radius: 5px;
+  background-clip: content-box;
+}
+
+:root[data-platform="windows"][data-native-shell="windows"] ::-webkit-scrollbar-thumb:hover {
+  background: var(--text-3);
+  background-clip: content-box;
+}
+
+:root[data-platform="windows"][data-native-shell="windows"] ::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+@media (forced-colors: active) {
+  :root[data-platform="windows"][data-native-shell="windows"] {
+    --material-window: Canvas;
+    --material-content: Canvas;
+    --material-content-raised: Canvas;
+    --material-content-sunken: Canvas;
+    --material-raised: Canvas;
+    --material-sunken: Canvas;
+    --code-bg: Canvas;
+    --material-control: ButtonFace;
+    --material-control-hover: Highlight;
+    --material-control-pressed: Highlight;
+    --text-1: CanvasText;
+    --text-2: CanvasText;
+    --text-3: GrayText;
+    --border: ButtonBorder;
+    --border-soft: ButtonBorder;
+    --border-strong: ButtonText;
+    --accent: Highlight;
+    --accent-text: LinkText;
+    --accent-fill: Highlight;
+    --accent-hover: Highlight;
+    --accent-pressed: Highlight;
+    --accent-soft: Highlight;
+    --danger-fill: Highlight;
+    --popover-shadow: none;
+    --shadow-sheet: none;
+  }
+
+  :root[data-platform="windows"][data-native-shell="windows"]
+    :is(
+      .menu-item:is(:hover, :focus-visible):not(:disabled),
+      .btn-primary:not(:disabled),
+      .segmented button.on
+    ) {
+    color: HighlightText;
+    forced-color-adjust: none;
+  }
+
+  :root[data-platform="windows"][data-native-shell="windows"] .segmented button.on {
+    background: Highlight;
+  }
+
+  :root[data-platform="windows"][data-native-shell="windows"]
+    :is(.badge, .chip, .chip-filter.on, .chip-workspace.on) {
+    border: 1px solid currentColor;
+    forced-color-adjust: auto;
+  }
+}

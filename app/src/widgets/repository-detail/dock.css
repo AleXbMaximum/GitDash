@@ -1,0 +1,57 @@
+/* Detail region and dock geometry; feature pane internals own their own styles. */
+
+.regions {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.dock {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-top: 1px solid var(--border-soft);
+  background: var(--material-content);
+}
+
+.dock-grip {
+  position: relative;
+  flex: none;
+  height: 10px;
+  margin-top: -5px;
+  cursor: ns-resize;
+}
+
+.dock-grip::after {
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  width: 40px;
+  height: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--border-strong);
+  content: "";
+  transform: translateX(-50%);
+  transition: width var(--motion-fast), background var(--motion-fast);
+}
+
+.dock-grip:is(:hover, :focus-visible)::after {
+  width: 52px;
+  background: var(--accent);
+}
+
+.dock-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  background: var(--material-content);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dock-grip::after {
+    transition: none;
+  }
+}

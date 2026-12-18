@@ -1,0 +1,13 @@
+# Applies to every cargo invocation whose working directory is inside this project.
+#
+# The test harness otherwise starts one thread per core (18 on this machine), which leaves nothing
+# for the editor, the language server, or a concurrent build. Four keeps a test run from taking the
+# machine over. Override for a single run with `cargo test -- --test-threads=N`.
+[env]
+RUST_TEST_THREADS = "4"
+
+# The workspace's output stays where Builder and its cleanup expect it. Cargo picks this file by
+# working directory, not by manifest, so a script that builds core/ from outside core/ passes
+# `--target-dir` itself (see app/scripts/engine-cargo.mjs).
+[build]
+target-dir = "app/src-tauri/target"

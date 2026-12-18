@@ -1,0 +1,51 @@
+[package]
+name = "gitdash-app"
+description = "GitDash — manage local git repositories in bulk"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[lib]
+# The shape of Tauri's official template: the binary is only a shell and the real thing
+# lives in the lib, so mobile and desktop can share one run()
+name = "gitdash_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+# The artifact has to be called GitDash.exe. Without this section cargo uses the package
+# name as the filename and produces gitdash-app.exe — while the installer, the shortcut and
+# Task Manager all say GitDash, and only the one you go looking for directly in
+# target/release does not, which stops you short every time.
+name = "GitDash"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build.workspace = true
+
+[dependencies]
+gitdash_core.workspace = true
+gitdash-client.workspace = true
+gitdash-adapters.workspace = true
+gitdash-rules.workspace = true
+tauri.workspace = true
+tauri-plugin-clipboard-manager = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-opener = "2"
+
+# The command surface's types. These cannot be optional: the Builder that generates commands.ts
+# is the same one that mounts the handlers, and the whole point is that there is no second list
+# of commands to keep in step.
+specta.workspace = true
+specta-typescript.workspace = true
+tauri-specta.workspace = true
+
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+tauri-plugin-global-shortcut = "2"
+# Desktop-only by nature: one running copy, so a second launch raises the first window
+# instead of starting a rival that fights over the engine's lock.
+tauri-plugin-single-instance = "2"
+# Remembering where the window was. Cocoa does this for native applications through frame
+# autosave, and a tool window that reopens centred at 1100x700 every launch is one of the
+# more quietly irritating ways to not be a Mac app.
+tauri-plugin-window-state = "2"

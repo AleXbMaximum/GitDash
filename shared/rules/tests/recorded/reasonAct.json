@@ -1,0 +1,14 @@
+{
+  "source": "app/src/entities/operation/model/reasonAct.ts",
+  "cases": [
+    {"fn":"actFor","name":"reason diverged","args":["diverged"],"result":{"label":"Resolve…","act":"resolve"}},
+    {"fn":"actFor","name":"reason overwrite","args":["overwrite"],"result":{"label":"Open stash","act":"openStash"}},
+    {"fn":"actFor","name":"reason remoteRejected","args":["remoteRejected"],"result":null},
+    {"fn":"actFor","name":"reason timeout","args":["timeout"],"result":null},
+    {"fn":"actFor","name":"reason upstreamGone","args":["upstreamGone"],"result":null},
+    {"fn":"actFor","name":"reason lock","args":["lock"],"result":null},
+    {"fn":"actFor","name":"reason auth","args":["auth"],"result":{"label":"Sign in…","act":"signIn"}},
+    {"fn":"actFor","name":"no reason on the receipt (undefined)","args":[{"$undefined":true}],"result":null},
+    {"fn":"actFor","name":"null reason","args":[null],"result":null}
+  ]
+}

@@ -1,0 +1,67 @@
+/* One linked work tree in the detail widget's worktree source. */
+.worktree {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: var(--space-md) var(--space-xl);
+  border: 0;
+  border-bottom: 1px solid var(--border-soft);
+  border-radius: 0;
+  background: transparent;
+  transition: background var(--motion-fast);
+}
+
+.worktree:last-child { margin-bottom: 0; }
+
+.worktree-here {
+  border-color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 36%, var(--border-soft));
+  background: var(--accent-soft);
+  background: color-mix(in srgb, var(--accent) 11%, var(--material-content));
+}
+
+.worktree-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.worktree-line-sub { gap: var(--space-sm); }
+
+.worktree-path {
+  font-size: var(--font-size-xs);
+  line-height: 1.35;
+  color: var(--text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  direction: rtl;
+  text-align: left;
+}
+
+.worktree-flag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-2);
+  font-size: var(--font-size-xs);
+  line-height: 1.35;
+  flex: none;
+}
+
+@media (max-width: 680px) {
+  .worktree {
+    margin-inline: 0;
+    border-radius: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .worktree {
+    transition: none;
+  }
+}

@@ -1,0 +1,61 @@
+/* Hover cards sit above ordinary page and dialog content but below menus, whose stacking
+   contract starts at 100. Geometry is measured in HoverCard because a fixed panel must escape
+   every clipped, scrolling owner that may contain its trigger. */
+.hover-card-trigger {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  text-align: inherit;
+}
+
+.hover-card-panel {
+  position: fixed;
+  z-index: var(--layer-hover-card);
+  max-width: calc(100vw - 12px);
+  max-height: min(70vh, calc(100vh - 12px));
+  overflow: auto;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--material-content-raised);
+  box-shadow: var(--popover-shadow);
+  color: var(--text-1);
+  isolation: isolate;
+  -webkit-user-select: text;
+  user-select: text;
+  animation: hover-card-appear var(--motion-spring) backwards;
+}
+
+@keyframes hover-card-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* The first open render exists only so JS can measure the real panel. Keeping it invisible
+   avoids a one-frame flash at the off-screen measuring coordinate. */
+.hover-card-panel[data-positioned="false"] {
+  visibility: hidden;
+}
+
+.hover-card-panel:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+@media (prefers-contrast: more) {
+  .hover-card-panel {
+    border-color: var(--text-1);
+    background: var(--material-content-raised);
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hover-card-panel {
+    animation: none;
+  }
+}

@@ -1,0 +1,43 @@
+/* The ownership-trust confirmation. Prose rather than a plan list, because what is being
+   decided is not which repositories to act on but whether to extend git's trust to a
+   directory belonging to another account — and that is a paragraph, not a table. */
+.trust-plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.trust-plan p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* The literal command, set apart and selectable: somebody who would rather run it themselves
+   should be able to take it from here rather than retype a path. It wraps instead of scrolling
+   sideways — a path cut off at the panel edge is the half that matters. */
+.trust-command {
+  margin: 0;
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-compact);
+  background: var(--material-content-sunken);
+  border: 1px solid var(--border-soft);
+  font-family: var(--mono);
+  font-size: var(--font-size-xs);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+.trust-undo {
+  font-size: var(--font-size-xs);
+  color: var(--text-3);
+}
+
+.trust-error { color: var(--danger); }
+
+@media (prefers-contrast: more) {
+  .trust-command {
+    border-color: var(--border-strong);
+  }
+}

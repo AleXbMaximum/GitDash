@@ -1,0 +1,114 @@
+/* Compact operation status rendered by ResultLabel. */
+
+.result {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  font-size: var(--font-size-sm);
+}
+
+.result-status-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  font-size: var(--font-size-sm);
+}
+
+.result-glyph { font-weight: 700; flex: none; }
+.result-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.result-ok .result-glyph { color: var(--c-green); }
+.result-neutral .result-glyph { color: var(--text-2); }
+.result-warning .result-glyph { color: var(--c-orange); }
+.result-failed .result-glyph { color: var(--c-red); }
+
+/* A receipt that carries more than its line — git's words, a sentence of guidance — becomes
+   a button. The affordance appears only with the payload: a receipt with nothing more to
+   say stays the inert span above, so a fleet listing looks exactly as it did. */
+.result-more {
+  background: none;
+  border: 0;
+  margin: -3px -5px;
+  padding: 3px 5px;
+  border-radius: var(--radius-compact);
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    background-color var(--motion-fast),
+    color var(--motion-fast);
+}
+
+.result-more:hover {
+  background: var(--accent-soft);
+  color: var(--text-1);
+}
+
+.result-more:focus-visible {
+  background: var(--accent-soft);
+  outline-color: var(--accent);
+}
+
+.result-hint {
+  flex: none;
+  color: var(--text-3);
+}
+
+/* The receipt's own panel, as a modifier on the shared dialog rather than a second one:
+   a transcript needs more width than a confirmation and its own scroll, and nothing else. */
+.receipt {
+  width: min(760px, calc(100vw - 32px));
+  max-height: 82vh;
+}
+
+.receipt-advice {
+  margin-top: var(--space-lg);
+  padding: 3px 0 3px var(--space-xl);
+  border: 0;
+  border-left: 2px solid var(--accent-text);
+  background: transparent;
+  font-size: var(--font-size-md);
+  line-height: 1.55;
+}
+
+.receipt-label {
+  margin-top: var(--space-lg);
+  color: var(--text-2);
+  font-size: var(--font-size-xs);
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+
+.receipt-transcript {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  margin: var(--space-sm) 0 0;
+  padding: var(--space-lg);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-compact);
+  background: var(--material-content);
+  font-family: var(--mono);
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+@media (prefers-contrast: more) {
+  .receipt-advice {
+    border-left-color: var(--text-1);
+  }
+
+  .receipt-transcript {
+    border-color: var(--border-strong);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .result-more {
+    transition: none;
+  }
+}

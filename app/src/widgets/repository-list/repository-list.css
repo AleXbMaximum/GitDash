@@ -1,0 +1,2049 @@
+/* -------------------------------------------------------------- grouping -- */
+
+/* Repository families share one continuous list plane. A full-width rule marks a new family;
+   individual sections deliberately have no frame, radius, or outside gap, so the repository
+   area joins the filter bar and footer instead of reading as cards inset inside the window. */
+.content-list > section {
+  position: relative;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.content-list > section + section {
+  margin-top: 0;
+  border-top: 1px solid var(--border-strong);
+}
+
+.group-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: 28px;
+  padding: var(--space-xs) var(--space-lg);
+  position: sticky;
+  top: 0;
+  z-index: var(--layer-group-header);
+  border-bottom: 1px solid var(--border-soft);
+  border-radius: 0;
+  background: var(--material-content-raised);
+}
+
+.group-dot {
+  width: 7px;
+  min-width: 7px;
+  max-width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.group-pin {
+  background: none;
+  width: 11px;
+  min-width: 11px;
+  max-width: 11px;
+  height: auto;
+  font-size: var(--font-size-2xs);
+  line-height: 1;
+}
+
+.group-title {
+  flex: 0 1 auto;
+  min-width: 80px;
+  max-width: min(60vw, 420px);
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--mono);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.group-count {
+  width: 32px;
+  min-width: 32px;
+  max-width: 32px;
+  overflow: hidden;
+  flex: none;
+  font-size: var(--font-size-xs);
+  color: var(--text-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ----------------------------------------------------- repository layouts -- */
+
+/* The group header stays outside both layout bodies so its sticky boundary is identical in
+   List and Cards. List remains a continuous plane; Cards owns the only inset and gap. */
+.repository-items {
+  min-width: 0;
+}
+
+.repository-items-list {
+  display: block;
+}
+
+.repository-items-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(296px, 1fr));
+  align-items: start;
+  gap: 6px;
+  min-width: 0;
+  padding: 6px;
+}
+
+/* ------------------------------------------------------------ list rows -- */
+
+.row {
+  position: relative;
+  display: grid;
+  /* The native window is constrained to 840–1440 logical pixels. Every variable text track
+     therefore has a finite minimum and maximum, while checkbox, activity time, actions and
+     Changes are fixed rails. A row without a receipt gives the unused message width back to
+     repository identity; the combined identity/activity width stays identical, so time and
+     every rail to its right remain aligned with rows that do have a receipt. */
+  grid-template-columns: 14px minmax(320px, 1000px) 64px 190px 124px;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  background: transparent;
+  transition: background var(--motion-fast);
+}
+
+.row.row-has-result {
+  grid-template-columns: 14px minmax(200px, 500px) minmax(
+      240px,
+      564px
+    ) 190px 124px;
+}
+
+/* Inset separators preserve the grouped-list rhythm without turning every row into a box. */
+.repository-items-list > .row:not(:last-child)::after {
+  position: absolute;
+  right: 12px;
+  bottom: 0;
+  left: 42px;
+  height: 1px;
+  background: var(--border-soft);
+  content: "";
+  pointer-events: none;
+}
+
+.row:hover {
+  background: var(--material-control-hover);
+}
+
+/* Rows now reach the scrollport edge, so their keyboard ring belongs just inside that edge;
+   the global outward offset would otherwise be clipped by the scrolling list. */
+.repository-items-list > .row:focus-visible {
+  outline-offset: -2px;
+  border-radius: 0;
+}
+
+/* A linked work tree, drawn under the repository it belongs to. `orderByFamily` has already
+   put the parent directly above; the indent and the rule down the left are what say the two
+   are one repository rather than two that happen to sort next to each other.
+
+   Only the checkbox and identity move inward. Applying the indent to the whole row used to
+   narrow its flexible tracks, which shifted activity copy while its trailing rails stayed put. */
+.row-child {
+  background-image: linear-gradient(var(--border-soft), var(--border-soft));
+  background-repeat: no-repeat;
+  background-position: 18px 0;
+  background-size: 1px 100%;
+}
+
+.row-child > .row-check {
+  transform: translateX(20px);
+}
+
+.row-child > .row-details {
+  box-sizing: border-box;
+  padding-left: 20px;
+}
+
+/* ----------------------------------------------------------- card items -- */
+
+/* Cards are a dense two-row summary rather than list rows placed inside large boxes. Identity
+   always owns 40px and the action footer always owns 30px. Operation receipts replace path/time
+   inside identity instead of creating a third root row, so a result cannot move any following
+   card or change the list's scroll height. Border + padding + rows + gap are exactly 88px. */
+.repository-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr);
+  grid-template-rows: 40px 30px;
+  align-items: start;
+  align-content: start;
+  column-gap: 6px;
+  row-gap: 4px;
+  box-sizing: border-box;
+  min-width: 0;
+  height: 88px;
+  min-height: 88px;
+  max-height: 88px;
+  padding: 6px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-control);
+  background: var(--material-content-raised);
+  box-shadow: none;
+  transition:
+    background var(--motion-fast),
+    border-color var(--motion-fast);
+}
+
+.repository-card:hover {
+  border-color: var(--border-strong);
+  background: var(--material-control-hover);
+}
+
+.repository-card:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Fixed-height identity and footer tracks clip overflow by design. Keep keyboard rings inside
+   their controls so Pin, Reveal, receipt details, and remote actions remain visibly focused. */
+.repository-card
+  :is(.mini, .chip-button, .action, .state-exit-button, .result-more):focus-visible {
+  outline-offset: -2px;
+}
+
+.repository-card > .repository-card-check {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+  margin-top: var(--space-2xs);
+  width: 14px;
+  min-width: 14px;
+  max-width: 14px;
+  height: 14px;
+}
+
+.repository-card > .repository-card-details {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 40px;
+  min-height: 0;
+  max-height: 40px;
+  overflow: hidden;
+}
+
+.repository-card > .repository-card-footer {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 30px;
+  min-height: 0;
+  max-height: 30px;
+  overflow: hidden;
+}
+
+.repository-card-footer > .repository-card-change-summary {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 110px;
+  flex: 1 1 110px;
+  overflow: hidden;
+}
+
+.repository-card-footer > .repository-card-change-summary:empty {
+  display: none;
+}
+
+.repository-card-footer > .repository-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-xs);
+  margin-left: auto;
+  width: 166px;
+  min-width: 166px;
+  max-width: 166px;
+  flex: none;
+}
+
+/* A card is its own bounded surface, so linked-worktree ancestry is local rather than a line
+   continuing from a preceding list row. Explicit resets keep checkbox and identity aligned. */
+.repository-card-child {
+  border-inline-start: 3px solid var(--border-strong);
+  padding-inline-start: var(--space-sm);
+}
+
+.repository-card-child > .repository-card-check {
+  transform: none;
+}
+
+.repository-card-child > .repository-card-details {
+  padding-left: 0;
+}
+
+.row-check {
+  width: 14px;
+  min-width: 14px;
+  max-width: 14px;
+  height: 14px;
+  flex: none;
+  margin: 0;
+}
+
+/* Batch selection, drawn rather than native. With most rows selected, a native box in the
+   system accent was the brightest column in the list, and in an inactive window it lost its
+   box altogether. Selected is a neutral frame with a check; the row's own colours, not the
+   tick, carry what needs attention. The box stays 14px in its column; the label around it
+   adds an invisible ring to the 24px pointer target. */
+.batch-check {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  flex: none;
+  cursor: pointer;
+}
+
+.batch-check::before {
+  position: absolute;
+  inset: -5px;
+  content: "";
+}
+
+.batch-check > input {
+  grid-area: 1 / 1;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  /* --text-3, not a border token: an empty box is a control boundary and has to be findable
+     on its own (3:1), which --border-strong is not against the list background. */
+  border: 1px solid var(--text-3);
+  border-radius: var(--radius-xs);
+  background: transparent;
+  cursor: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.batch-check > input:is(:checked, :indeterminate) {
+  border-color: var(--text-2);
+}
+
+.batch-check-mark {
+  grid-area: 1 / 1;
+  width: 14px;
+  height: 14px;
+  background: var(--text-2);
+  pointer-events: none;
+  visibility: hidden;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.6 7.3l2.2 2.2 4.6-4.8' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 14px 14px no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.6 7.3l2.2 2.2 4.6-4.8' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+    center / 14px 14px no-repeat;
+}
+
+.batch-check > input:checked + .batch-check-mark {
+  visibility: visible;
+}
+
+/* A partly selected group: a dash in the same neutral frame. */
+.batch-check > input:indeterminate + .batch-check-mark {
+  visibility: visible;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4 7h6' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4 7h6' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+.batch-check-disabled {
+  cursor: default;
+}
+
+.batch-check > input:disabled {
+  border-color: var(--border-soft);
+}
+
+/* A row has 4px of padding before the box and an 8px gap after it, so its ring reaches the
+   row's edge on the left and stops 2px short of the identity column on the right. */
+.row .batch-check::before {
+  inset: -5px -6px -5px -4px;
+}
+
+.row-details {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+/* An empty checkbox excludes this repository from the footer's batch scope; it does not
+   disable the repository or any of its row actions. Dim only the identifying copy, using the
+   contrast-tested text tokens instead of opacity so result labels, buttons and the 10px change
+   summary retain their semantic colours. On the hover background, --text-3 falls below the
+   normal-text contrast floor, so the copy rises one tier while the checked box still remains
+   the primary state cue. */
+.row-batch-excluded:not(.row-skipped) > .row-details :is(.row-title, .row-path),
+.row-batch-excluded:not(.row-skipped)
+  > .row-activity
+  .row-time:not(.row-time-stale) {
+  color: var(--text-3);
+}
+
+.row-batch-excluded:not(.row-skipped):hover
+  > .row-details
+  :is(.row-title, .row-path),
+.row-batch-excluded:not(.row-skipped):hover
+  > .row-activity
+  .row-time:not(.row-time-stale) {
+  color: var(--text-2);
+}
+
+.repository-card-batch-excluded:not(.repository-card-skipped)
+  > .repository-card-details
+  :is(
+    .repository-card-title,
+    .repository-card-path,
+    .row-time:not(.row-time-stale)
+  ) {
+  color: var(--text-3);
+}
+
+.repository-card-batch-excluded:not(.repository-card-skipped):hover
+  > .repository-card-details
+  :is(
+    .repository-card-title,
+    .repository-card-path,
+    .row-time:not(.row-time-stale)
+  ) {
+  color: var(--text-2);
+}
+
+.row-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.repository-card-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.repository-card-heading {
+  flex-wrap: nowrap;
+  height: 18px;
+  min-height: 18px;
+  max-height: 18px;
+  overflow: hidden;
+}
+
+/* The same giving-way order as a list row's identity line, in the same tiers. */
+.repository-card-heading > :is(.chip, .badge) {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  flex: 0 1e12 auto;
+  text-overflow: ellipsis;
+}
+
+.repository-card-heading > .chip-owner {
+  min-width: 44px;
+  flex-shrink: 1e6;
+}
+
+.repository-card-heading > .chip-button {
+  min-width: 36px;
+  max-width: 50%;
+  flex-shrink: 1;
+}
+
+.repository-card-heading > .repository-pin {
+  order: 99;
+  margin-left: auto;
+}
+
+.repository-card-location {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) 64px;
+  column-gap: var(--space-xs);
+  min-width: 0;
+  max-width: 100%;
+  height: 18px;
+  min-height: 18px;
+  max-height: 18px;
+  overflow: hidden;
+}
+
+.repository-card-title {
+  min-width: 64px;
+  max-width: 100%;
+  overflow: hidden;
+  flex: 1 1e6 120px;
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.repository-card-path {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  flex: 1 1 auto;
+  font-family: var(--mono);
+  font-size: var(--font-size-xs);
+  color: var(--text-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.repository-card-location > .row-time {
+  grid-column: 3;
+  width: 64px;
+  min-width: 64px;
+  max-width: 64px;
+}
+
+/* A receipt replaces the path/time tracks in-place. It remains a child of location so result
+   appearance cannot become an additional card-grid row or change the root's block size. */
+.repository-card-location > .repository-card-receipt {
+  grid-column: 2 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-width: 0;
+  max-width: 100%;
+  height: 18px;
+  min-height: 18px;
+  max-height: 18px;
+  overflow: hidden;
+}
+
+.repository-card-receipt :is(.result, .result-text) {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.repository-card-receipt > .result {
+  width: 100%;
+  flex: 1 1 auto;
+}
+
+/* Keep identity inside its own flexible track beside the activity column. Repository name and
+   path are the scanning anchors, so conditional chips contract beside them. These overrides
+   also undo the shared `flex: none` on chips and badges, which otherwise lets a state-rich row
+   paint underneath the activity column at the supported minimum width. */
+/* A line short of width gives it up in a fixed order: the state badges first, then the
+   account chip and the repository name down to their floors, and the branch last, because
+   the branch is what the row's counts and verbs are about. The shrink factors are tiers, not
+   ratios: each is a million times the next, so the share that falls on a later tier rounds to
+   nothing while an earlier one still has width to give. Equal factors would cut a letter off
+   the branch for every badge that appears beside it. */
+.row-details > .row-line:first-child > :is(.chip, .badge) {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  flex: 0 1e12 auto;
+  text-overflow: ellipsis;
+}
+
+.row-details > .row-line:first-child > .chip-owner {
+  min-width: 44px;
+  flex-shrink: 1e6;
+}
+
+/* Only a branch name longer than half the line is cut while its neighbours still have width. */
+.row-details > .row-line:first-child > .chip-button {
+  min-width: 36px;
+  max-width: 50%;
+  flex-shrink: 1;
+}
+
+.row-title {
+  flex: 0 1e6 auto;
+  min-width: 80px;
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 60%;
+}
+
+/* The path is this row's unique identifier and what the search box really matches against,
+   so it normally stays at --text-2. Batch exclusion above is the deliberate exception. */
+.row-path {
+  min-width: 0;
+  max-width: 100%;
+  font-family: var(--mono);
+  font-size: var(--font-size-xs);
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* One permanent two-line activity column: status and time scan together above the message.
+   The column exists without a receipt, so clean, changed and skipped rows keep the same time
+   coordinate. Its flexible track spends additional window width on the message instead of
+   leaving a large blank patch between repository identity and the trailing rails. */
+.row-activity {
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  align-self: stretch;
+  row-gap: var(--space-2xs);
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.row-activity-status {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 12px 64px;
+  column-gap: 4px;
+  align-items: center;
+  min-width: 0;
+}
+
+.row-status-slot {
+  display: flex;
+  align-items: center;
+  grid-column: 2;
+  width: 12px;
+  min-width: 12px;
+  max-width: 12px;
+}
+
+.row:not(.row-has-result) .row-activity-status {
+  grid-template-columns: 64px;
+  column-gap: 0;
+}
+
+.row:not(.row-has-result) .row-status-slot {
+  display: none;
+}
+
+.row-result {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.row-result > .result {
+  width: 100%;
+  max-width: 100%;
+}
+
+.row-result > .result-more {
+  margin: -3px 0;
+  padding-left: 0;
+}
+
+.row-result .result-text {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* The age of the row's remote picture sits under the commit age, inside the time rail's own
+   64px, so it never costs repository identity a pixel. Said quietly: an old picture is a
+   reason to doubt the row, not a failure. One-line rows have no second line and leave it to
+   the Pull and Sync hover text. */
+.row-remote-age {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  max-width: 100%;
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.row-remote-age > svg {
+  flex: none;
+}
+
+.row-time {
+  display: block;
+  grid-column: 3;
+  width: 64px;
+  min-width: 64px;
+  max-width: 64px;
+  flex: none;
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+}
+
+.row:not(.row-has-result) .row-time {
+  grid-column: 1;
+}
+
+/* Untouched for more than 90 days — here, being faint is itself the meaning */
+.row-time-stale {
+  color: var(--text-3);
+}
+
+.row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  /* A little breathing room: with the buttons packed together, the number beside each one
+     reads as belonging to the button on its right */
+  gap: var(--space-xs);
+  width: 190px;
+  min-width: 190px;
+  max-width: 190px;
+  flex: none;
+}
+
+/* Rows that can neither pull nor push keep only the last button. The common rail width and
+   end alignment leave Details in the same column without drawing placeholder controls. */
+
+/* A skipped repository already says so with the minus sign in its checkbox slot, its reason
+   chip and an uncoloured owner chip; its name also steps down one text tier. Colour rather
+   than opacity: opacity took --text-3 below 4.5:1, while every token here keeps its
+   contrast-tested value. */
+.row-skipped > .row-details .row-title,
+.repository-card-skipped > .repository-card-details .repository-card-title {
+  color: var(--text-2);
+}
+
+/* The action buttons at the end of a row restore the original two-line desktop rail: the
+   icon and count scan as one column, with the verb directly beneath. The fixed width keeps
+   all four columns aligned without drawing a permanent capsule around every action. */
+.action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: 44px;
+  min-width: 44px;
+  max-width: 44px;
+  min-height: 0;
+  padding: var(--space-2xs) 0;
+  border: 0;
+  border-radius: var(--radius-compact);
+  background: transparent;
+  color: var(--text-2);
+  box-shadow: none;
+  transition:
+    background var(--motion-fast),
+    border-color var(--motion-fast),
+    color var(--motion-fast);
+}
+
+.action:hover:not(:disabled) {
+  background: var(--material-control-hover);
+  color: var(--text-1);
+}
+
+.action:active:not(:disabled) {
+  background: var(--material-control-pressed);
+}
+
+.action:disabled {
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-3);
+}
+
+.action-glyph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 16px;
+  overflow: hidden;
+}
+
+.action-glyph > svg {
+  width: 15px;
+  min-width: 15px;
+  max-width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+.action-label {
+  font-size: var(--font-size-2xs);
+  font-weight: 500;
+}
+
+/* The counts are data, not a hint about whether this button can currently be pressed, so
+   they stay legible when an active workflow temporarily disables its action. */
+.count-ahead,
+.count-behind {
+  min-width: 0;
+  max-width: 26px;
+  overflow: hidden;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.count-ahead {
+  color: var(--c-blue);
+}
+.count-behind {
+  color: var(--c-orange);
+}
+
+.action-blue:not(:disabled) {
+  color: var(--c-blue);
+}
+
+.action-orange:not(:disabled) {
+  color: var(--c-orange);
+}
+
+/* A verb with nothing known to do steps back to the faintest text tier, icon only, so the
+   verbs that carry a count are what the eye finds down a long list. Hovering or focusing its
+   item, or the button itself, restores the ordinary colour. The label keeps --text-2 so an
+   enabled quiet verb never looks like a disabled one. */
+.action-quiet:not(:disabled) > .action-glyph {
+  color: var(--text-3);
+}
+
+:is(.row, .repository-card):is(:hover, :focus-within) .action-quiet > .action-glyph,
+.action-quiet:is(:hover, :focus-visible) > .action-glyph {
+  color: inherit;
+}
+
+/* The rail's state arm: what replaces the three transfer verbs when a state makes them
+   impossible and leaves exactly one exit — a diverged branch offers Resolve, an unpublished
+   one offers Publish. Named for that shape rather than for either state, because two of
+   them share it and a third would too. Sized as one replacement for the three 48px remote
+   actions and their two 6px gaps — and no taller than they are: the button keeps the rail's
+   two-line rhythm (verb above, one line of guidance below) and leaves the refusal reasons
+   to its hover, because any extra visible line would make this the one row in the list
+   taller than its neighbours and break the column of Details buttons. */
+.state-exit {
+  /* Exactly replaces three 44px actions and their two 4px gaps, so Details stays in the
+     same column on ordinary, diverged, unpublished, and untrusted rows. */
+  width: 140px;
+  min-width: 140px;
+  max-width: 140px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.state-exit-button {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 0;
+  gap: 1px;
+  padding: 3px 5px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-compact);
+  background: var(--accent-soft);
+  color: var(--text-1);
+  box-shadow: none;
+  transition:
+    background var(--motion-fast),
+    border-color var(--motion-fast);
+}
+
+.state-exit-button:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--accent-hover);
+  color: var(--text-on-accent);
+}
+
+.state-exit-button:active:not(:disabled) {
+  background: var(--accent-pressed);
+  color: var(--text-on-accent);
+}
+
+.state-exit-button:is(:hover, :active):not(:disabled)
+  :is(.state-exit-solution, .state-exit-count-ahead, .state-exit-count-behind) {
+  color: currentColor;
+}
+
+.state-exit-button:disabled {
+  border-color: var(--border-strong);
+  background: var(--material-sunken);
+  box-shadow: none;
+  color: var(--text-2);
+}
+
+.state-exit-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  max-width: 100%;
+  overflow: hidden;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.state-exit-title > svg {
+  width: 13px;
+  min-width: 13px;
+  max-width: 13px;
+  height: 13px;
+  flex: none;
+}
+
+.state-exit-solution {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: var(--font-size-2xs);
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-2);
+}
+
+.state-exit-count-ahead,
+.state-exit-count-behind {
+  font-variant-numeric: tabular-nums;
+}
+
+.state-exit-count-ahead {
+  color: var(--diff-blue);
+}
+
+.state-exit-count-behind {
+  color: var(--diff-orange);
+}
+
+/* Details opens a reading surface, so the original rail gives it one quiet outline at rest;
+   the transfer actions remain bare until hover. */
+.action-framed {
+  width: 46px;
+  min-width: 46px;
+  max-width: 46px;
+  border: 1px solid var(--border-strong);
+  padding: 1px 0;
+  background: transparent;
+}
+
+/* Card actions keep their visible verbs but use a narrower rail than list rows. Three 38px
+   transfer actions, a 40px Details action, and three 4px gaps total the footer's 166px rail. */
+.repository-card .action {
+  width: 38px;
+  min-width: 38px;
+  max-width: 38px;
+  height: 30px;
+  min-height: 30px;
+  max-height: 30px;
+  gap: 0;
+  padding: 0;
+}
+
+.repository-card .action-framed {
+  width: 40px;
+  min-width: 40px;
+  max-width: 40px;
+  border: 0;
+  border-inline-start: 1px solid var(--border-soft);
+  border-radius: 0;
+}
+
+.repository-card .action-glyph {
+  gap: 1px;
+}
+
+.repository-card .action-label {
+  line-height: 11px;
+}
+
+/* A remediation replaces the three ordinary transfer columns and leaves the same Details slot. */
+.repository-card .state-exit {
+  width: 122px;
+  min-width: 122px;
+  max-width: 122px;
+  height: 30px;
+  min-height: 30px;
+  max-height: 30px;
+  overflow: hidden;
+}
+
+.repository-card .state-exit-button {
+  height: 30px;
+  min-height: 30px;
+  max-height: 30px;
+  gap: 0;
+  padding: 1px var(--space-xs);
+}
+
+.repository-card .state-exit-title {
+  line-height: 13px;
+}
+
+.repository-card .state-exit-solution {
+  line-height: 10px;
+}
+
+/* Repository-list chip modifiers and row status symbols. */
+
+.chip-owner {
+  border-color: transparent;
+  background: var(--material-sunken);
+  background: color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.row .chip-button {
+  min-height: 18px;
+  padding: 0 5px;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.repository-card .chip-button {
+  min-height: 18px;
+  padding: 0 5px;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.row .mini {
+  width: 18px;
+  min-width: 18px;
+  max-width: 18px;
+  height: 18px;
+  min-height: 18px;
+  max-height: 18px;
+  border-radius: var(--radius-xs);
+}
+
+.repository-card .mini {
+  width: 18px;
+  min-width: 18px;
+  max-width: 18px;
+  height: 18px;
+  min-height: 18px;
+  max-height: 18px;
+  border-radius: var(--radius-xs);
+}
+
+/* A row's 18px controls take as much invisible target as the row can spare without reaching
+   another control's: 3px each side across, which stays inside the 6px gap beside them and the
+   8px gap to the checkbox column; down or up only to the midpoint of the 2px line gap; and out
+   to the edge of the row through its 4px padding. That is 24px across but 23px tall, because
+   a 24th pixel would cross into the neighbouring row's target. Cards clip both lines, so their
+   controls keep the base ring. */
+.row .mini::before {
+  inset: -1px -3px;
+}
+
+.row-details > .row-line:first-child > :is(.mini, .chip-button)::before {
+  top: -4px;
+}
+
+.row-details > .row-line:last-child > .mini::before {
+  bottom: -4px;
+}
+
+/* Pin is a view-state toggle, not batch selection. It stays visible in every repository
+   presentation so an unpinned project is as discoverable as one already at the top. */
+.repository-pin {
+  width: 18px;
+  min-width: 18px;
+  max-width: 18px;
+  height: 18px;
+  min-height: 18px;
+  max-height: 18px;
+  flex: none;
+}
+
+.repository-pin[aria-pressed="true"],
+.repository-pin[aria-pressed="true"]:hover {
+  color: var(--c-orange);
+}
+
+/* The far-right layout slot remains present on clean rows; the semantic summary inside it
+   remains absent. This keeps every preceding column fixed without exposing an empty accessory. */
+.change-summary-slot {
+  display: flex;
+  align-items: center;
+  width: 124px;
+  min-width: 124px;
+  max-width: 124px;
+}
+
+/* One compact working-tree aggregate immediately after the operation action rail.
+   Each line is its own hover target: the file partition opens Changes and the text churn opens
+   a bounded content diff. */
+.change-summary {
+  display: grid;
+  grid-template-rows: repeat(2, 12px);
+  row-gap: var(--space-2xs);
+  width: 100%;
+  margin-right: 0;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--mono);
+  font-size: var(--font-size-2xs);
+  line-height: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.change-summary-band {
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr);
+  column-gap: 4px;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  height: 12px;
+  padding: 0;
+  border: none;
+  border-radius: 3px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  cursor: default;
+}
+
+.change-summary-band:hover {
+  background: var(--material-control-hover);
+}
+
+.change-summary-band:focus-visible {
+  background: var(--accent-soft);
+}
+
+.change-summary-file-band {
+  grid-row: 1;
+}
+.change-summary-text-band {
+  grid-row: 2;
+}
+
+.change-summary-icon {
+  width: 12px;
+  min-width: 12px;
+  max-width: 12px;
+  height: 12px;
+  justify-self: center;
+  color: var(--diff-blue);
+}
+
+.change-summary-warning {
+  color: var(--c-orange);
+}
+
+.change-summary-file-icon,
+.change-summary-text-icon {
+  grid-column: 1;
+}
+
+.change-summary-values {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.change-summary-files-new,
+.change-summary-files-added,
+.change-summary-files-modified,
+.change-summary-files-renamed,
+.change-summary-files-deleted,
+.change-summary-additions,
+.change-summary-deletions {
+  min-width: 0;
+  overflow: hidden;
+  flex: 0 1 auto;
+  text-align: left;
+  text-overflow: ellipsis;
+}
+
+.change-summary-files-new,
+.change-summary-files-added,
+.change-summary-additions {
+  color: var(--diff-green);
+}
+
+.change-summary-files-modified {
+  color: var(--diff-orange);
+}
+
+.change-summary-files-renamed {
+  color: var(--diff-blue);
+}
+
+.change-summary-files-deleted,
+.change-summary-deletions {
+  color: var(--diff-red);
+}
+
+.change-summary-unknown {
+  flex: 1;
+  color: var(--text-3);
+  text-align: left;
+}
+
+/* The row previews share one informational card shell. Changes is a bounded path list;
+   Content diff is narrower than Details by design and reads only a small, category-balanced
+   sample. Both allow text selection even though the application chrome normally does not. */
+.change-preview-card {
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--radius-popover);
+  background: var(--material-raised);
+}
+
+.change-preview-files-card {
+  width: min(480px, calc(100vw - 16px));
+}
+
+.change-preview-content-card {
+  width: min(680px, calc(100vw - 16px));
+}
+
+.change-preview {
+  display: flex;
+  flex-direction: column;
+  max-height: min(520px, calc(100vh - 16px));
+  min-height: 0;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.change-preview-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  min-height: 0;
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 1px solid var(--border-soft);
+  background: var(--material-sunken);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.change-preview-count,
+.change-preview-churn {
+  color: var(--text-2);
+  font-family: var(--mono);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+}
+
+.change-preview-loading {
+  margin-left: auto;
+}
+
+.change-preview-scroll {
+  min-height: 0;
+  overflow: auto;
+}
+
+.change-preview-group + .change-preview-group,
+.change-preview-diff-file + .change-preview-diff-file {
+  border-top: 1px solid var(--border-soft);
+}
+
+.change-preview-group-title,
+.change-preview-diff-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: 0;
+  padding: 5px var(--space-lg);
+  background: var(--material-sunken);
+  color: var(--text-2);
+  font-size: var(--font-size-xs);
+}
+
+.change-preview-group-title {
+  position: sticky;
+  top: 0;
+  z-index: var(--layer-sticky);
+  justify-content: space-between;
+}
+
+.change-preview-file-row:hover {
+  background: var(--material-control-hover);
+}
+
+.change-preview-diff-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--layer-sticky);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.change-preview-diff-name {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  font-family: var(--mono);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.change-preview-message,
+.change-preview-more,
+.change-preview-footer {
+  padding: 9px var(--space-lg);
+  color: var(--text-2);
+  font-size: var(--font-size-xs);
+  line-height: 1.35;
+}
+
+.change-preview-error {
+  color: var(--c-red);
+}
+
+.change-preview-more {
+  padding-left: 48px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.change-preview-footer {
+  flex: none;
+  border-top: 1px solid var(--border-soft);
+  background: var(--material-sunken);
+}
+
+/* Repository-list regions: scope, filters, scrolling rows, and batch actions. */
+
+.workspacebar,
+.filterbar,
+.footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  flex: none;
+  min-height: 30px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.workspacebar {
+  padding: 3px var(--space-xl);
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  border-bottom: var(--hairline) solid var(--border-soft);
+  background: var(--material-content-raised);
+}
+
+.filterbar {
+  padding: 3px var(--space-xl);
+  border-bottom: var(--hairline) solid var(--border-soft);
+  background: var(--material-content-raised);
+}
+
+.footer {
+  min-height: 40px;
+  padding: 3px var(--space-xl);
+  gap: var(--space-md);
+  border: 0;
+  border-top: var(--hairline) solid var(--border-soft);
+  background: var(--material-content-raised);
+  box-shadow: none;
+}
+
+.content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.content-list {
+  padding: 0;
+  background: var(--material-content-raised);
+}
+
+.filterbar .segmented {
+  min-height: 26px;
+  border-radius: var(--radius-compact);
+}
+
+.filterbar .segmented button {
+  padding: 0 var(--space-lg);
+  font-size: var(--font-size-sm);
+}
+
+.filterbar .segmented button.on {
+  box-shadow: none;
+}
+
+.filterbar .btn-small {
+  min-height: 26px;
+  padding: 0 var(--space-md);
+  border-radius: var(--radius-compact);
+  font-size: var(--font-size-sm);
+}
+
+.filterbar .icon-btn {
+  width: 26px;
+  min-width: 26px;
+  max-width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: var(--radius-compact);
+}
+
+.workspacebar > .icon-btn {
+  width: var(--control-height-small);
+  min-width: var(--control-height-small);
+  max-width: var(--control-height-small);
+  flex: none;
+}
+
+.footer .btn {
+  min-height: 28px;
+  padding-inline: var(--space-lg);
+  border-radius: var(--radius-control);
+  box-shadow: none;
+  font-size: var(--font-size-sm);
+}
+
+.workspacebar :is(.btn, .icon-btn, .mini, .chip-button):active:not(:disabled),
+.filterbar :is(.btn, .icon-btn, .mini, .chip-button):active:not(:disabled),
+.filterbar .segmented button:active:not(:disabled),
+.footer :is(.btn, .icon-btn, .mini, .chip-button):active:not(:disabled),
+.row
+  :is(.action, .mini, .chip-button, .state-exit-button):active:not(:disabled),
+.repository-card
+  :is(.action, .mini, .chip-button, .state-exit-button):active:not(:disabled),
+.chip-filter:active {
+  transform: none;
+}
+
+.batch-actions {
+  display: grid;
+  grid-template-columns: 120px 104px 104px 104px 96px;
+  align-items: center;
+  gap: 3px;
+  width: 540px;
+  min-width: 540px;
+  max-width: 540px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Progress and Stop completely describe an active batch. Hiding its redundant disabled
+   command rail prevents that max-content group from overflowing the supported narrow footer. */
+.footer-busy .batch-actions {
+  display: none;
+}
+
+.batch-actions .check-inline {
+  width: 120px;
+  min-width: 120px;
+  max-width: 120px;
+  min-height: 28px;
+  padding: 0 var(--space-sm);
+}
+
+.batch-actions .btn {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.batch-actions input[type="checkbox"] {
+  width: 16px;
+  min-width: 16px;
+  max-width: 16px;
+  height: 16px;
+  flex: none;
+  margin: 0;
+}
+
+.batch-actions svg {
+  width: 13px;
+  min-width: 13px;
+  max-width: 13px;
+  height: 13px;
+  flex: none;
+}
+
+.batch-action-label {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.check-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.check-inline-on {
+  color: var(--c-orange);
+}
+.check-inline-disabled {
+  color: var(--text-3);
+}
+.progress {
+  width: 120px;
+  min-width: 120px;
+  max-width: 120px;
+  flex: none;
+}
+
+.footer-status {
+  min-width: 0;
+  max-width: 520px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.footer-selection {
+  flex: 0 1 112px;
+  min-width: 88px;
+  max-width: 112px;
+}
+
+.filter-sort {
+  flex: none;
+}
+
+.filter-sort-label,
+.filter-hidden-label {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.filter-hidden {
+  width: 96px;
+  min-width: 96px;
+  max-width: 96px;
+  overflow: hidden;
+  flex: none;
+}
+
+.filter-hidden svg {
+  width: 12px;
+  min-width: 12px;
+  max-width: 12px;
+  flex: none;
+}
+
+/* Display options give up space before the four status buttons. */
+.filter-display {
+  flex: 1;
+  min-width: 68px;
+  container-type: inline-size;
+}
+
+.filter-expanded,
+.filter-statuses {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.filter-compact {
+  display: none;
+}
+
+@container (max-width: 450px) {
+  .filter-expanded {
+    display: none;
+  }
+
+  .filter-compact {
+    display: block;
+  }
+}
+
+.filter-statuses {
+  flex: none;
+  --count-color: var(--text-2);
+}
+
+/* Reserve the clear button's slot so a click never shifts the next target. */
+.filter-statuses:not(:has(.filter-clear))::before {
+  content: "";
+  width: 26px;
+}
+
+.filter-pinned.on svg {
+  color: var(--c-orange);
+}
+
+.filter-statuses [data-status-filter="behind"] { --count-color: var(--accent-text); }
+.filter-statuses [data-status-filter="ahead"] { --count-color: var(--diff-green); }
+.filter-statuses [data-status-filter="dirty"] { --count-color: var(--diff-orange); }
+.filter-statuses [data-status-filter="problem"] { --count-color: var(--danger); }
+
+.filter-statuses .chip-filter .chip-count {
+  font-weight: 600;
+  color: var(--count-color);
+}
+
+.filter-statuses .chip-filter .chip-count.zero {
+  color: var(--text-2);
+}
+
+.filter-statuses .chip-filter {
+  flex: none;
+  width: max-content;
+  border-color: var(--border-soft);
+}
+
+.filter-statuses .chip-filter.on {
+  border-color: var(--accent-text);
+}
+
+.filter-statuses .chip-filter:not(.on, :hover, :active) {
+  background: var(--material-control);
+}
+
+.workspacebar .chip-filter {
+  min-width: 64px;
+  max-width: 132px;
+  flex: 0 1 auto;
+}
+
+.chip-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 26px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  padding: var(--space-2xs) 7px;
+  overflow: hidden;
+  font-size: var(--font-size-sm);
+  color: var(--text-2);
+  white-space: nowrap;
+  transition:
+    background var(--motion-fast),
+    border-color var(--motion-fast),
+    color var(--motion-fast);
+}
+
+.chip-filter-label {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chip-filter:hover {
+  background: var(--material-control-hover);
+}
+.chip-filter:active {
+  background: var(--material-control-pressed);
+}
+.chip-filter.on {
+  border-color: transparent;
+  background: var(--accent-soft);
+  color: var(--text-1);
+}
+.chip-filter.dim {
+  opacity: 0.55;
+}
+
+.workspacebar .chip-count {
+  width: 28px;
+  min-width: 28px;
+  max-width: 28px;
+  overflow: hidden;
+  text-align: right;
+  text-overflow: ellipsis;
+}
+
+.chip-count {
+  font-size: var(--font-size-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--text-2);
+}
+
+.chip-filter.on .chip-count {
+  color: var(--text-1);
+}
+
+.chip-workspace {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  flex: 0 1 220px;
+  min-width: 96px;
+  max-width: 220px;
+}
+
+.chip-workspace:hover {
+  background: var(--material-control-hover);
+}
+.chip-workspace.on {
+  border-color: transparent;
+  background: var(--accent-soft);
+}
+.chip-workspace.dim {
+  opacity: 0.55;
+}
+
+.chip-workspace-name {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  flex: 1 1 auto;
+  border: none;
+  background: none;
+  border-radius: var(--radius-pill);
+  padding: var(--space-2xs) 7px;
+  font-size: var(--font-size-sm);
+  color: var(--text-2);
+}
+
+.chip-workspace-label {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chip-workspace .chip-count {
+  flex: none;
+}
+.chip-workspace.on .chip-workspace-name,
+.chip-workspace.on .chip-count {
+  color: var(--text-1);
+}
+
+.chip-workspace-menu {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  min-width: 22px;
+  max-width: 22px;
+  flex: none;
+  border: none;
+  background: none;
+  border-radius: var(--radius-pill);
+  padding: var(--space-2xs) var(--space-xs) var(--space-2xs) 0;
+  color: var(--text-2);
+}
+
+.chip-workspace-menu:hover {
+  color: var(--text-1);
+}
+
+/* A count on the identity line is an icon and a number, never a sentence: the name and the
+   branch beside it are what the row is about and keep their room. Hovering or pressing the
+   count lists what it counted. A number cut short is a different number, so unlike the word
+   badges around it a count does not contract; the selectors outrank the hover-card trigger's
+   reset and the identity lines' badge rule to say so. */
+.hover-card-trigger.count-badge,
+.row-details > .row-line:first-child > .count-badge,
+.repository-card-heading > .count-badge {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  gap: var(--space-2xs);
+  padding: 1px 5px;
+  overflow: visible;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--badge) 12%, var(--material-content-raised));
+  font-variant-numeric: tabular-nums;
+}
+
+.hover-card-trigger.count-badge:is(:hover, [aria-expanded="true"]) {
+  background: color-mix(in srgb, var(--badge) 22%, var(--material-content-raised));
+}
+
+/* 18px drawn; the ring makes the pointer target 24px without reaching a neighbour's. */
+.count-badge::before {
+  position: absolute;
+  inset: -3px -2px;
+  content: "";
+}
+
+.count-card {
+  width: min(420px, calc(100vw - 16px));
+}
+
+.count-card-list {
+  margin: 0;
+  padding: var(--space-xs) 0;
+  list-style: none;
+}
+
+.count-card-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-lg);
+  padding: var(--space-xs) var(--space-lg);
+  font-size: var(--font-size-xs);
+}
+
+/* The whole name, wrapped rather than cut: this list is where it is read in full. */
+.count-card-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--mono);
+  overflow-wrap: anywhere;
+}
+
+/* Normally a few words that stay on one line; the name beside it takes the wrapping. */
+.count-card-state {
+  flex: none;
+  max-width: 60%;
+  color: var(--text-2);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.count-card-state:only-child {
+  max-width: 100%;
+  text-align: left;
+}
+
+/* ------------------------------------------------------- compact list rows -- */
+
+/* One line per repository. The location line moves up beside the identity line and gives
+   way first, then the identity; the verbs keep their accessible names but draw only icons.
+   A receipt or remote notice still has its own line in the activity column, so that row grows
+   to two lines — the activity column is where the last thing that happened is read. */
+.content-list-compact .row {
+  min-height: 28px;
+  padding-top: var(--space-2xs);
+  padding-bottom: var(--space-2xs);
+}
+
+.content-list-compact .row-details {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.content-list-compact .row-details > .row-line:first-child {
+  flex: 0 1 auto;
+}
+
+/* The path gives way down to nothing, but Reveal (18px) always stays inside its own line. */
+.content-list-compact .row-details > .row-line:last-child {
+  flex: 1 1 0;
+  min-width: 18px;
+}
+
+.content-list-compact .row-path {
+  color: var(--text-3);
+}
+
+.content-list-compact .row:not(.row-has-result) .row-activity {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.content-list-compact .row:not(.row-has-result) .row-result {
+  display: none;
+}
+
+.content-list-compact :is(.action-label, .state-exit-solution) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The workspace bar scrolls at narrow widths. Status filters stay on one line. */
+@media (max-width: 1100px) {
+  .workspacebar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .workspacebar::-webkit-scrollbar {
+    display: none;
+  }
+
+  :is(.workspacebar, .filterbar) :where(button, [tabindex]):focus-visible {
+    outline-offset: -2px;
+  }
+
+  .row {
+    min-height: 42px;
+  }
+
+  .row-child {
+    background-position-x: 17px;
+  }
+
+  .row-title {
+    max-width: 75%;
+  }
+
+  .action-label {
+    font-size: var(--font-size-2xs);
+  }
+
+  .filterbar {
+    gap: var(--space-xs);
+    padding-right: 7px;
+    padding-left: 7px;
+  }
+
+  .filterbar .segmented button {
+    padding-inline: 7px;
+  }
+
+  .filterbar .btn-small {
+    padding-inline: var(--space-sm);
+  }
+
+  .filterbar .chip-filter {
+    padding-inline: 5px;
+  }
+}
+
+@media (max-height: 620px) {
+  .workspacebar,
+  .filterbar {
+    min-height: 28px;
+    padding-top: var(--space-2xs);
+    padding-bottom: var(--space-2xs);
+  }
+
+  .footer {
+    min-height: 36px;
+    padding-top: var(--space-2xs);
+    padding-bottom: var(--space-2xs);
+  }
+
+  .group-header {
+    min-height: 26px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+  }
+
+  .row {
+    min-height: 40px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+  }
+
+  .repository-items-cards {
+    gap: var(--space-xs);
+    padding: var(--space-xs);
+  }
+
+  .repository-card {
+    column-gap: 5px;
+    row-gap: 3px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row,
+  .repository-card,
+  .action,
+  .chip-filter {
+    transition: none;
+  }
+}
+
+/* An account with no stored credential. Placed in the group header because a credential
+   covers the whole account, so the header is the one place the offer is true for every row
+   beneath it. Quiet by default — it is an invitation, not a failure. */
+.group-sign-in {
+  flex: none;
+  margin-left: auto;
+  padding: 1px var(--space-md);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text-2);
+  font-size: var(--font-size-xs);
+  line-height: 16px;
+  cursor: pointer;
+}
+
+.group-sign-in:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.group-sign-in:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}

@@ -1,0 +1,148 @@
+/* The stacking order these two files share, stated in both because they no longer sit
+   together: scrim 50 < dialog 60 < menu-panel 100 < submenu-panel 101. A dialog opened from a
+   menu must cover it, and a submenu must sit above the panel it grew out of. */
+
+/* ----------------------------------------------------------------- menus -- */
+
+.menu-panel {
+  position: fixed;
+  z-index: var(--layer-menu);
+  min-width: 180px;
+  max-width: 420px;
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: var(--space-xs);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--material-content-raised);
+  box-shadow: var(--popover-shadow);
+  isolation: isolate;
+  animation: menu-appear var(--motion-spring) both;
+}
+
+@keyframes menu-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: 26px;
+  padding: var(--space-xs) var(--space-md);
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  text-align: left;
+  font-size: var(--font-size-sm);
+  line-height: 1.25;
+  white-space: nowrap;
+  transition:
+    background-color var(--motion-fast),
+    color var(--motion-fast);
+}
+
+.menu-item:is(:hover, :focus-visible):not(:disabled) {
+  background: var(--accent-soft);
+  color: var(--text-1);
+  outline: none;
+}
+
+.menu-item:focus-visible:not(:disabled) {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.menu-item:active:not(:disabled) {
+  background: var(--accent-soft);
+}
+
+.menu-item:disabled {
+  color: var(--text-3);
+}
+
+.menu-item-danger {
+  color: var(--danger);
+}
+
+.menu-item-danger:is(:hover, :focus-visible):not(:disabled) {
+  background: var(--material-control-hover);
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+  color: var(--danger);
+}
+
+.menu-check {
+  width: 12px;
+  flex: none;
+  display: inline-flex;
+  justify-content: center;
+  color: var(--accent);
+}
+
+.menu-label {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.menu-arrow {
+  color: var(--text-3);
+  flex: none;
+}
+
+/* An explanation inside a menu — not an item, cannot be clicked. Used where a toggle needs
+   to say why it is off. */
+.menu-note {
+  padding: var(--space-xs) var(--space-lg) 7px 28px;
+  max-width: 260px;
+  font-size: var(--font-size-xs);
+  line-height: 1.35;
+  color: var(--text-2);
+}
+
+.menu-divider {
+  height: 1px;
+  margin: var(--space-xs) var(--space-2xs);
+  background: var(--border-soft);
+}
+
+.menu-section {
+  padding: var(--space-sm) var(--space-md) 3px;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: var(--text-2);
+  white-space: normal;
+  max-width: 300px;
+}
+
+.submenu {
+  position: relative;
+}
+
+/* Geometry comes from JS, exactly as the top-level panel's does — see SubMenu for why the
+   CSS-only version (position: absolute; left: 100%) is clipped by the parent's overflow and
+   walks off the right edge of a right-anchored menu. Everything else, including the scroll
+   a long branch list needs, is inherited from .menu-panel; only the stacking is stated, so
+   that a submenu is above the panel it grew out of whatever the DOM order happens to be. */
+.submenu-panel {
+  z-index: var(--layer-submenu);
+}
+
+@media (prefers-contrast: more) {
+  .menu-panel {
+    border-color: var(--text-1);
+    background: var(--material-content-raised);
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-panel {
+    animation: none;
+  }
+
+  .menu-item {
+    transition: none;
+  }
+}

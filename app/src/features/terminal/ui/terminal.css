@@ -1,0 +1,15 @@
+/* xterm manages everything inside this correctly sized host. */
+.term-host {
+  flex: 1;
+  min-height: 0;
+  padding: var(--space-sm) var(--space-md);
+  border-top: 0;
+  background: var(--code-bg);
+  overflow: hidden;
+}
+
+@media (max-width: 680px) {
+  .term-host {
+    padding: var(--space-sm);
+  }
+}

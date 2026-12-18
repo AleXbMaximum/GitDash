@@ -1,0 +1,9 @@
+{
+  "source": "app/src/entities/repository/model/filter.ts",
+  "notes": ["These are constants, recorded as zero-argument cases: order and wording are the contract.", "Updated for the primary and secondary status filters."],
+  "cases": [
+    {"fn":"VIEW_MODES","name":"grouping choices in menu order","args":[],"result":[{"id":"owner","title":"Account"},{"id":"path","title":"Folder"}]},
+    {"fn":"SORT_ORDERS","name":"sort choices in menu order","args":[],"result":[{"id":"name","title":"Name"},{"id":"recent","title":"Recent"}]},
+    {"fn":"STATUS_FILTERS","name":"status filters in bar order, with their hover wording","args":[],"result":[{"id":"behind","title":"↓ Pull","help":"The current branch is behind its upstream, including diverged branches"},{"id":"ahead","title":"↑ Push","help":"The current branch is ahead of its upstream, including diverged and read-only branches"},{"id":"dirty","title":"Edits","help":"Staged, unstaged or untracked files in the working tree"},{"id":"problem","title":"Issues","help":"Unavailable repositories, diverged branches, read-only pushes or operations that warned or failed"},{"id":"otherBranches","title":"Other branches","help":"Other local branches with unpushed work or no upstream, counted once per repository family"},{"id":"stash","title":"Stashes","help":"Repositories with at least one stash"},{"id":"diverged","title":"Diverged","help":"The current branch and its upstream both have unique commits"}]}
+  ]
+}

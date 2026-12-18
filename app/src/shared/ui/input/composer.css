@@ -1,0 +1,97 @@
+/* The one-line-that-grows text box with a button pinned inside it, used by the commit box and
+   the agent prompt. Neutral names because neither feature owns it: it was previously spelled
+   `commit-*` and rendered by both, which made agent-chat depend on working-tree's stylesheet. */
+
+.composer-box {
+  flex: none;
+  padding: var(--space-sm) var(--space-md) var(--space-md);
+  border-top: 1px solid var(--border-soft);
+  background: var(--material-content);
+}
+
+/* The border lives here rather than on the textarea, so the button inside sits within
+   the same frame and the whole field lights up together on focus.
+   A row, not a stack: the box opens one line tall, and there is no room under one line to
+   put a button — so it sits beside the text and stays pinned to the bottom as the text grows. */
+.composer-field {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-sm);
+  min-height: 32px;
+  padding: 3px 3px 3px var(--space-sm);
+  border: 1px solid var(--control-boundary);
+  border-radius: 8px;
+  background: var(--material-content-raised);
+  box-shadow: none;
+  transition:
+    background-color var(--motion-fast),
+    border-color var(--motion-fast),
+    box-shadow var(--motion-fast);
+}
+
+.composer-field:focus-within {
+  border-color: var(--accent);
+  background: var(--material-content);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.composer-send {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* The chevron beside Commit that opens the commit-variants menu: an icon needs flex
+   centring where a text label does not, and the pill trims to the icon's width so the
+   pair reads as one control. */
+.composer-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  padding-inline: 0;
+}
+
+/* Height is set by useAutoGrow, which is why resize is off and no min-height is stated
+   here: both would fight the measurement. line-height is spelled out because that hook
+   reads it back to work out what four rows come to. */
+.composer-input {
+  flex: 1;
+  min-width: 0;
+  resize: none;
+  padding: 3px 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--mono);
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  outline: none;
+}
+
+.composer-input::placeholder {
+  color: var(--text-3);
+  opacity: 1;
+}
+
+@media (prefers-contrast: more) {
+  .composer-box,
+  .composer-field {
+    border-color: var(--border-strong);
+  }
+
+  .composer-field {
+    box-shadow: none;
+  }
+
+  .composer-field:focus-within {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .composer-field {
+    transition: none;
+  }
+}

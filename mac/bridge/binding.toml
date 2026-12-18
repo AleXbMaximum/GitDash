@@ -1,0 +1,14 @@
+# The Swift binding of all three crates, read through `--config`. The generated Swift is one module
+# and never imports another, so the crates share one C module; each keeps a header of its own.
+[defaults.bindings.swift]
+ffi_module_name = "GitDashFFI"
+generate_module_map = false
+
+[crates.gitdash_rules.bindings.swift]
+ffi_module_filename = "rulesFFI"
+
+[crates.gitdash_client.bindings.swift]
+ffi_module_filename = "clientFFI"
+
+[crates.gitdash_bridge.bindings.swift]
+ffi_module_filename = "bridgeFFI"

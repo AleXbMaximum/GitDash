@@ -1,0 +1,88 @@
+# The desktop host and the shared crates it is built from. One lock file, so every app built
+# from `shared/` uses the same dependency versions.
+#
+# `core/` is deliberately outside: it keeps its own lock file and builds with no dependencies
+# at all. The target directory stays at `app/src-tauri/target` (see `.cargo/config.toml`),
+# where Builder and its cleanup expect it.
+[workspace]
+resolver = "2"
+members = ["shared/rules", "shared/client", "shared/adapters", "app/src-tauri", "mac/bridge"]
+# A plain `cargo build` or `cargo test` leaves out the Mac bridge: building it turns the `uniffi`
+# feature on in `shared/rules` and `shared/client` for everything built beside it.
+default-members = ["shared/rules", "shared/client", "shared/adapters", "app/src-tauri"]
+exclude = ["core"]
+
+[workspace.package]
+version = "2.0.0"
+edition = "2021"
+rust-version = "1.93"
+
+[workspace.dependencies]
+gitdash-rules = { path = "shared/rules" }
+gitdash-client = { path = "shared/client" }
+gitdash-adapters = { path = "shared/adapters" }
+# The engine's request and record types, so nothing here declares them a second time.
+gitdash_core = { package = "gitdash", path = "core", features = ["wire"] }
+
+serde = { version = "1", features = ["derive"] }
+# `preserve_order` keeps the settings file in the order it was written, including the parts this
+# version does not know.
+serde_json = { version = "1", features = ["preserve_order"] }
+futures-channel = { version = "0.3", default-features = false, features = ["std"] }
+url = "2"
+# Takes letters apart from their accents, to put names in order. `url` already brings it in.
+icu_normalizer = { version = "2", default-features = false, features = ["compiled_data"] }
+# Only the operating system knows the user's time zone, and this asks it.
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+notify = "8"
+cap-std = "=4.0.2"
+cap-fs-ext = "=4.0.2"
+portable-pty = { version = "0.9.0", default-features = false }
+# Talking to a model endpoint directly. The one place this crate's hand-rolled-first habit
+# yields, and it yields for a specific reason: the alternative to a TLS stack is writing one.
+#
+# `blocking` deliberately: a provider turn already owns one worker thread and consumes its
+# ordered stream synchronously, just as the CLI adapters consume JSONL. That leaves
+# `agents::providers::chat::http` in gitdash-adapters as one BufReader loop rather than adding
+# a second runtime.
+# `rustls` rather than the platform's own TLS because in 0.13 it verifies through
+# rustls-platform-verifier — pure-Rust verification against the operating system's trust store,
+# so a corporate certificate authority still resolves, which matters the moment someone points
+# a custom endpoint at an internal server.
+reqwest = { version = "0.13", default-features = false, features = [
+  "blocking",
+  "rustls",
+  "http2",
+] }
+
+# The command surface's types. Pinned exactly — these are release candidates, and specta and
+# tauri-specta have to move together.
+specta = "=2.0.0-rc.25"
+specta-typescript = "=0.0.12"
+tauri-specta = { version = "=2.0.0-rc.25", features = ["derive", "typescript"] }
+
+# The Mac app's binding. Only `mac/bridge` turns it on, through the `uniffi` features below.
+uniffi = "0.33"
+
+tauri = { version = "2", features = [] }
+tauri-build = { version = "2", features = [] }
+
+# Cargo reads profiles only from the workspace root.
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
+
+# For a library linked into a native app: a Rust panic has to unwind to the binding layer and
+# reach the app as an error, which `panic = "abort"` would turn into a crash.
+[profile.native-release]
+inherits = "release"
+panic = "unwind"
+
+# Building for an explicit target puts proc macros in their own host directory, where macOS 27's
+# loader refuses the stripped dylibs ("mis-aligned LINKEDIT string pool") and rustc then reports
+# each macro crate as missing.
+[profile.native-release.build-override]
+strip = false

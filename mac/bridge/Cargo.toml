@@ -1,0 +1,30 @@
+[package]
+name = "gitdash-bridge"
+description = "The Mac app's way into the shared client: starts it, passes intents in and patches out"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "gitdash_bridge"
+# The Mac app links the static archive; the generator reads the binding's description out of it.
+# `lib` is for this crate's own tests.
+crate-type = ["staticlib", "lib"]
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "src/bin/uniffi-bindgen.rs"
+required-features = ["bindgen"]
+
+[features]
+bindgen = ["uniffi/cli"]
+
+[dependencies]
+gitdash_core.workspace = true
+gitdash-adapters.workspace = true
+gitdash-client = { workspace = true, features = ["uniffi"] }
+gitdash-rules = { workspace = true, features = ["uniffi"] }
+uniffi.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

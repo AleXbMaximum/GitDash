@@ -1,0 +1,292 @@
+/* -------------------------------------------------------- commit graph -- */
+
+.graph-list {
+  padding: 0 0 var(--space-md);
+  background: var(--material-content);
+}
+
+/* One commit row: lanes | badges + subject | date | author | sha. Fixed narrow columns so
+   the description takes what remains, and a fixed height because the lane SVG is drawn
+   against exactly this many pixels */
+.graph-cells {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 84px 88px 56px;
+  align-items: center;
+  gap: var(--space-md);
+  height: 26px;
+  padding: 0 var(--space-lg) 0 var(--space-sm);
+  transition: background var(--motion-fast);
+}
+
+.graph-cells:hover {
+  background: var(--material-control-hover);
+}
+
+.graph-row-active .graph-cells {
+  background: var(--accent-soft);
+  background: color-mix(in srgb, var(--accent) 12%, var(--material-content));
+}
+
+.graph-lanes {
+  display: block;
+  flex: none;
+}
+
+.graph-lanes line,
+.graph-lanes path {
+  stroke-width: 1.5;
+}
+
+/* The cell clips so nothing it holds can reach the date column. It stretches to the row's
+   height and borrows 4px of each neighbouring gap so the clip falls outside a focused
+   badge's 2px ring at its 2px offset. */
+.graph-desc {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  gap: 5px;
+  min-width: 0;
+  overflow: hidden;
+  margin: 0 -4px;
+  padding: 0 var(--space-xs);
+}
+
+/* The subject keeps this share of the cell however many refs sit beside it; the badges
+   shrink and ellipsize first. */
+.graph-subject {
+  min-width: 40%;
+  font-size: var(--font-size-sm);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.graph-time {
+  font-size: var(--font-size-xs);
+  color: var(--text-2);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.graph-author {
+  font-size: var(--font-size-xs);
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.graph-sha {
+  font-family: var(--mono);
+  font-size: var(--font-size-xs);
+  color: var(--text-2);
+}
+
+/* Ref badges. Colour says what kind of ref it is; the checked-out branch inverts to a
+   filled chip — it is the one ref that answers "where am I" */
+.graph-ref {
+  display: inline-flex;
+  min-width: 0;
+  flex: 0 1 auto;
+  /* The badge opens its own menu on click, so it says so the way every other pressable
+     thing in this window does. Without it the badge inherited the row's pointer and looked
+     like part of the row it deliberately is not. */
+  cursor: pointer;
+}
+
+.graph-ref:hover .graph-ref-label {
+  border-color: var(--ref);
+}
+
+.graph-ref-label {
+  display: inline-block;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 var(--space-sm);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  line-height: 15px;
+  color: var(--ref);
+  background: var(--material-content);
+  background: color-mix(in srgb, var(--ref) 13%, var(--material-content));
+  border: 1px solid var(--border-soft);
+  border: 1px solid color-mix(in srgb, var(--ref) 38%, var(--border-soft));
+}
+
+.graph-ref-local { --ref: var(--c-green); }
+.graph-ref-remote { --ref: var(--c-blue); }
+.graph-ref-tag { --ref: var(--c-purple); }
+
+.graph-ref-current .graph-ref-label {
+  border-color: var(--ref);
+  background: var(--ref);
+  color: var(--bg);
+}
+
+/* Refs past the row's chip budget, collapsed into one "+N" chip. Its card lists them as the
+   same badges, at full length, so each keeps its click-for-actions menu. */
+.graph-ref-more {
+  --ref: var(--text-2);
+  display: inline-flex;
+  flex: none;
+}
+
+.graph-ref-more-trigger {
+  border-radius: var(--radius-pill);
+}
+
+.graph-ref-more-trigger:hover .graph-ref-label {
+  border-color: var(--ref);
+}
+
+.graph-ref-more-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  padding: var(--space-sm);
+}
+
+.graph-ref-more-card .graph-ref-label {
+  max-width: none;
+}
+
+/* The expanded commit under its row */
+.graph-panel {
+  margin: 0;
+  padding: var(--space-lg) 0 var(--space-sm);
+  border: 0;
+  border-bottom: 1px solid var(--border-soft);
+  border-radius: 0;
+  background: var(--material-content);
+  overflow: hidden;
+}
+
+.graph-panel-note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-xl);
+  font-size: var(--font-size-sm);
+  color: var(--text-2);
+}
+
+.graph-meta {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-2xs) var(--space-xl);
+  padding: 0 var(--space-xl) var(--space-md);
+  font-size: var(--font-size-sm);
+}
+
+.graph-meta-key {
+  color: var(--text-2);
+}
+
+.graph-meta-mono {
+  font-family: var(--mono);
+  -webkit-user-select: text;
+  user-select: text;
+  overflow-wrap: anywhere;
+}
+
+.graph-message {
+  margin: 0 var(--space-xl) var(--space-lg);
+  padding: var(--space-xs) 0 var(--space-md);
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.graph-files-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: 0 var(--space-xl) var(--space-xs);
+  font-size: var(--font-size-sm);
+}
+
+.graph-churn {
+  margin-left: auto;
+  flex: none;
+  font-family: var(--mono);
+  font-size: var(--font-size-xs);
+  color: var(--text-2);
+}
+
+.graph-file {
+  padding-right: var(--space-xl);
+}
+
+/* The foot of the graph, where history carries on past what has been read so far. */
+.graph-more {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-xl);
+  font-size: var(--font-size-xs);
+  color: var(--text-2);
+}
+
+/* The pinned HEAD row, shown when the checked-out commit is outside the loaded window.
+   It sits above the list with a labelled strip under it, because an unlabelled row at the
+   top of a graph reads as the newest commit — which is the one thing it is not. */
+.graph-pin {
+  flex: none;
+  border-bottom: 1px solid var(--border-soft);
+  background: var(--material-content);
+}
+
+.graph-pin-note {
+  padding: 3px var(--space-xl) 5px;
+  color: var(--text-2);
+  font-size: var(--font-size-xs);
+}
+
+/* The stopped-operation banner, above both columns of the detail sheet. It carries a warning
+   tint rather than a plain surface because it is a state the repository is stuck in, not a
+   piece of information — and it disappears entirely once the operation is finished or
+   aborted, so nothing here reserves height. */
+.recovery {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-height: 30px;
+  padding: var(--space-sm) var(--space-lg);
+  border-bottom: 1px solid var(--border-soft);
+  background: var(--material-content);
+  background: color-mix(in srgb, var(--c-orange) 11%, var(--material-content));
+  font-size: var(--font-size-sm);
+  line-height: 16px;
+}
+
+.recovery-icon {
+  flex: none;
+  color: var(--c-orange);
+}
+
+.recovery-text {
+  min-width: 0;
+}
+
+@media (max-width: 860px) {
+  .graph-cells {
+    grid-template-columns: auto minmax(0, 1fr) 76px 52px;
+  }
+
+  .graph-author {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .graph-cells {
+    transition: none;
+  }
+}

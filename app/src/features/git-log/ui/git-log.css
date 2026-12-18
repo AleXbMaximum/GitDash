@@ -1,0 +1,115 @@
+/* The Git output pane. A monospace list because every line is a command line, and the
+   thing the eye is looking for — which repository, which subcommand — sits at a different
+   column in every entry. */
+
+.gitlog-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  margin: var(--space-sm) 0;
+  font-size: var(--font-size-sm);
+}
+
+.gitlog-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  cursor: pointer;
+}
+
+.gitlog-toggle input {
+  accent-color: var(--accent);
+}
+
+/* Bounded and scrolling: the list runs to hundreds of entries, and a dialog that grows
+   with it would push its own Close button off the screen. */
+.gitlog {
+  max-height: 46vh;
+  overflow-y: auto;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-compact);
+  background: var(--material-content);
+}
+
+.gitlog-empty {
+  padding: var(--space-xl);
+  color: var(--text-2);
+  font-size: var(--font-size-sm);
+}
+
+.gitlog-entry {
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.gitlog-entry:last-child {
+  border-bottom: 0;
+}
+
+/* Failures keep the tint rather than a glyph: a red dot at this size is a smudge, and the
+   whole row reading as failed is what the eye actually catches while scrolling. */
+.gitlog-entry-failed {
+  background: var(--material-content);
+  background: color-mix(in srgb, var(--c-red) 9%, var(--material-content));
+}
+
+.gitlog-line {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-md);
+  width: 100%;
+  padding: var(--space-xs) var(--space-md);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: var(--mono);
+  font-size: var(--font-size-sm);
+  text-align: left;
+  cursor: pointer;
+}
+
+.gitlog-line:hover:not(:disabled) {
+  background: var(--material-control-hover);
+}
+
+.gitlog-line:active:not(:disabled) {
+  background: var(--material-control-pressed);
+}
+
+.gitlog-time,
+.gitlog-ms,
+.gitlog-count {
+  flex: none;
+  color: var(--text-3);
+}
+
+.gitlog-command {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The traced git commands, one per line and never wrapped: a wrapped argv reads as two
+   commands, which is exactly the confusion this pane exists to remove. */
+.gitlog-detail {
+  margin: 0;
+  padding: var(--space-sm) var(--space-md) var(--space-md);
+  overflow-x: auto;
+  border-top: 1px solid var(--border-soft);
+  background: var(--material-content);
+  font-family: var(--mono);
+  font-size: var(--font-size-xs);
+  line-height: 1.5;
+  white-space: pre;
+}
+
+@media (max-width: 680px) {
+  .gitlog-line {
+    gap: 7px;
+    padding-inline: 9px;
+  }
+
+  .gitlog-count {
+    display: none;
+  }
+}

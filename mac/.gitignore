@@ -1,0 +1,5 @@
+# Built by mac/scripts/build.sh; the Xcode project is generated from project.yml.
+/Client/.ffi/
+/Client/.build/
+/GitDash.xcodeproj/
+/.generated/

@@ -1,0 +1,279 @@
+/* Shared controls and compact status primitives used across page, widgets, and features. */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: var(--control-height);
+  padding: 0 var(--space-lg);
+  border: 1px solid var(--control-boundary);
+  border-radius: var(--radius-control);
+  background: var(--material-control);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background-color var(--motion-fast),
+    border-color var(--motion-fast),
+    color var(--motion-fast);
+}
+
+.btn:hover:not(:disabled):not([aria-disabled="true"]) {
+  border-color: var(--control-boundary);
+  background: var(--material-control-hover);
+}
+
+.btn:active:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--material-control-pressed);
+}
+
+.btn:is(:disabled, [aria-disabled="true"]) {
+  border-color: var(--border-soft);
+  background: var(--material-content-sunken);
+  color: var(--text-3);
+  cursor: default;
+}
+
+.btn-small {
+  min-height: var(--control-height-small);
+  padding: 0 var(--space-md);
+  font-size: var(--font-size-sm);
+}
+
+.btn-primary:not(:disabled):not([aria-disabled="true"]) {
+  border-color: transparent;
+  background: var(--accent-fill);
+  color: var(--text-on-accent);
+}
+
+.btn-primary:hover:not(:disabled):not([aria-disabled="true"]) {
+  border-color: transparent;
+  background: var(--accent-hover);
+}
+
+.btn-primary:active:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--accent-pressed);
+}
+
+.btn-danger:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--danger-fill);
+  border-color: transparent;
+  color: var(--text-on-accent);
+}
+
+.btn-danger:hover:not(:disabled):not([aria-disabled="true"]) {
+  border-color: transparent;
+  background: var(--danger-fill);
+  background: color-mix(in srgb, var(--danger-fill) 88%, black);
+}
+
+.btn-danger:active:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--danger-fill);
+  background: color-mix(in srgb, var(--danger-fill) 78%, black);
+}
+
+/* The seconds left before a confirmation presses itself, on the button it will press. A chip
+   rather than part of the label so the label stays the same width as it counts down. */
+.btn-countdown {
+  min-width: 17px;
+  padding: 1px var(--space-xs);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.24);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--font-size-xs);
+  text-align: center;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-height-small);
+  height: var(--control-height-small);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text-2);
+  transition:
+    background-color var(--motion-fast),
+    color var(--motion-fast);
+}
+
+.icon-btn:hover:not(:disabled) { background: var(--material-control-hover); color: var(--text-1); }
+.icon-btn:active:not(:disabled) {
+  background: var(--material-control-pressed);
+}
+.icon-btn:disabled { color: var(--text-3); }
+.icon-btn-on {
+  border-color: transparent;
+  background: transparent;
+  color: var(--accent-text);
+}
+
+.mini {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  min-height: 22px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-2);
+  border-radius: var(--radius-xs);
+  flex: none;
+  transition:
+    background-color var(--motion-fast),
+    color var(--motion-fast);
+}
+
+.mini:hover:not(:disabled) { color: var(--text-1); background: var(--material-control-hover); }
+.mini:active:not(:disabled) { background: var(--material-control-pressed); }
+.mini:disabled { color: var(--text-3); }
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  border: none;
+  background: none;
+  padding: 0;
+  font-size: var(--font-size-sm);
+  font-weight: 550;
+  color: var(--accent-text);
+  white-space: nowrap;
+  transition: color var(--motion-fast);
+}
+
+.link:hover:not(:disabled) { color: var(--accent-hover); text-decoration: underline; }
+.link:disabled { color: var(--text-3); }
+.link-danger { color: var(--danger); }
+.link-danger:hover:not(:disabled) { color: var(--danger); }
+
+.segmented {
+  display: inline-flex;
+  gap: 0;
+  min-height: var(--control-height);
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--control-boundary);
+  border-radius: var(--radius-control);
+  background: var(--material-content-sunken);
+  flex: none;
+}
+
+.segmented button {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  padding: 0 var(--space-lg);
+  font-size: var(--font-size-sm);
+  font-weight: 550;
+  color: var(--text-2);
+  transition:
+    background-color var(--motion-fast),
+    color var(--motion-fast);
+}
+
+.segmented button + button {
+  border-left: 1px solid var(--border-soft);
+}
+
+.segmented button:hover:not(:disabled):not(.on) {
+  background: var(--material-control-hover);
+  color: var(--text-1);
+}
+
+.segmented button.on {
+  background: var(--accent-soft);
+  color: var(--text-1);
+  font-weight: 650;
+}
+
+.segmented button:active:not(:disabled) { background: var(--material-control-pressed); }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: 18px;
+  padding: 1px 5px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--material-content-sunken);
+  font-size: var(--font-size-xs);
+  font-weight: 550;
+  color: var(--text-2);
+  white-space: nowrap;
+  flex: none;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Round, for the one control that sits inside a field rather than on a bar */
+.btn-pill {
+  border-radius: var(--radius-pill);
+  padding-inline: var(--space-lg);
+}
+
+/* The branch pill, when it is also the branch menu. Beside `.chip` above, because the pill
+   it modifies lives here and two widgets now render it. */
+.chip-button {
+  min-height: 22px;
+  padding: 1px var(--space-sm);
+  border: 1px solid var(--control-boundary);
+  background: var(--material-control);
+  transition:
+    background-color var(--motion-fast),
+    border-color var(--motion-fast);
+}
+
+.chip-button:hover {
+  background: var(--material-control-hover);
+  border-color: var(--control-boundary);
+}
+
+.chip-button:active { background: var(--material-control-pressed); }
+
+.chip-caret {
+  color: var(--text-3);
+}
+
+/* Both are drawn at 22px, two short of the 24px pointer-target floor. An invisible 1px ring
+   makes up the difference without moving anything: every container that holds one leaves at
+   least 1px of padding or gap around it that no other control occupies. Repository rows and
+   cards draw them smaller still and adjust this ring in repository-list.css. */
+.mini,
+.chip-button {
+  position: relative;
+}
+
+.mini::before,
+.chip-button::before {
+  position: absolute;
+  inset: -1px;
+  content: "";
+}
+
+@media (prefers-contrast: more) {
+  .chip {
+    border: 1px solid currentColor;
+    background: var(--material-content-raised);
+  }
+
+  .btn,
+  .segmented,
+  .chip-button {
+    border-color: var(--border-strong);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.btn, .icon-btn, .mini, .link, .segmented button, .chip-button) {
+    transition: none;
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "gitdash",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "engine": "node scripts/build-engine.mjs",
+    "bindings": "npm run engine && node scripts/engine-cargo.mjs test --features ts -- export_bindings contract && cargo run --manifest-path src-tauri/Cargo.toml --bin GitDash -- --export-bindings && npm run bindings:normalize && npm run bindings:swift",
+    "bindings:swift": "node ../tools/bindings/swift.mjs",
+    "bindings:normalize": "node scripts/normalize-generated-contracts.mjs",
+    "check:architecture": "node ../tools/architecture/check.mjs",
+    "check": "npm run check:architecture && tsc --noEmit",
+    "check:windows": "node ../tools/cross/check-windows.mjs",
+    "check:all": "node ../tools/check/all.mjs",
+    "test": "vitest run",
+    "vite:dev": "vite",
+    "vite:build": "npm run check:architecture -- --release && tsc --noEmit && vite build"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.12.5",
+    "@tauri-apps/plugin-clipboard-manager": "^2.5.0",
+    "@tauri-apps/plugin-dialog": "^2.8.4",
+    "@tauri-apps/plugin-global-shortcut": "^2.4.1",
+    "@tauri-apps/plugin-notification": "^2.8.1",
+    "@tauri-apps/plugin-opener": "^2.7.3",
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "lucide-react": "^1.27.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.12.5",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^6.0.4",
+    "happy-dom": "^21.0.4",
+    "typescript": "^5.9.3",
+    "vite": "^8.3.8",
+    "vitest": "^4.1.12"
+  }
+}

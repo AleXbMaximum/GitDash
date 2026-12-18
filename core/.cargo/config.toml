@@ -1,0 +1,4 @@
+# core/ is not part of the root workspace, and its output stays in core/target, where Builder
+# and its cleanup expect it. The root config still applies on top of this one.
+[build]
+target-dir = "target"

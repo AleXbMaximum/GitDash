@@ -1,0 +1,53 @@
+name: Windows installer
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Check toolchain and install locked dependencies
+        run: |
+          rustc -Vv
+          git --version
+          npm ci --prefix app
+      - name: Package GitDash and the matching engine
+        shell: cmd
+        run: call builder.bat package
+      - name: Verify the installed binaries on the runner
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $setup = @(Get-ChildItem tools/builder/out/installers/*-setup.exe)
+          if ($setup.Count -ne 1) { throw 'Expected one NSIS installer' }
+          $dest = Join-Path $env:RUNNER_TEMP 'InstallTest'
+          $installer = Start-Process -FilePath $setup[0].FullName -ArgumentList "/S /D=$dest" -PassThru -Wait
+          if ($installer.ExitCode -ne 0) { throw 'Silent install failed' }
+          foreach ($name in 'GitDash.exe', 'gitdash-engine.exe') {
+            $installed = Get-FileHash (Join-Path $dest $name)
+            $built = Get-FileHash "app/src-tauri/target/release/$name"
+            if ($installed.Hash -ne $built.Hash) { throw "Installed $name differs from the build" }
+          }
+          & "$dest/gitdash-engine.exe" --help
+          if ($LASTEXITCODE -ne 0) { throw 'Installed engine failed' }
+          Get-FileHash $setup[0].FullName | Format-List
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: GitDash-windows-x64
+          path: tools/builder/out/installers/*-setup.exe
+          if-no-files-found: error
+          compression-level: 0

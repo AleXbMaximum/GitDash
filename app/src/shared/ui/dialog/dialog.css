@@ -1,0 +1,220 @@
+/* The stacking order these two files share, stated in both because they no longer sit
+   together: scrim 50 < dialog 60 < menu-panel 100 < submenu-panel 101. A dialog opened from a
+   menu must cover it, and a submenu must sit above the panel it grew out of. */
+
+/* ------------------------------------------- popups & confirmation boxes -- */
+
+/* Centred, and it stays centred: ConfirmDialog is a dialog box and belongs in the middle of
+   the window on both platforms. */
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: var(--layer-scrim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--material-scrim);
+  animation: scrim-appear var(--motion-fast) both;
+}
+
+.dialog {
+  z-index: var(--layer-dialog);
+  width: min(520px, calc(100vw - 32px));
+  max-height: min(80vh, 760px);
+  overflow: auto;
+  padding: 18px 20px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-popover);
+  background: var(--material-content-raised);
+  box-shadow: var(--shadow-sheet);
+  animation: dialog-appear var(--motion-spring) backwards;
+}
+
+@keyframes scrim-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes dialog-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.dialog-title {
+  margin: 0 0 var(--space-md);
+  font-size: var(--font-size-xl);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+}
+
+.dialog-message {
+  white-space: pre-wrap;
+  font-size: var(--font-size-sm);
+  color: var(--text-2);
+  line-height: 1.5;
+  max-height: 46vh;
+  overflow: auto;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* The same slot for a body that lays itself out. No pre-wrap: the line breaks come from the
+   elements, and inherited pre-wrap would turn the whitespace between them into blank lines. */
+.dialog-body {
+  font-size: var(--font-size-sm);
+  color: var(--text-2);
+  line-height: 1.5;
+  max-height: 46vh;
+  overflow: auto;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Room for a plan: a repository row carries a path, a branch, a configured remote ref and two
+   abbreviated commits, and at 520px those wrap every time.
+
+   A column, so a plan of forty repositories scrolls inside its list while the title, the
+   footnote and the buttons stay where they are. The general .dialog is left as it is: the
+   panels that have not asked for this lay their contents out as a block and several scroll as
+   a whole, so giving every one of them a new layout is a change to five dialogs that nobody
+   asked to change. `.receipt` in result-label.css is the same arrangement for the same
+   reason. */
+.dialog-plan {
+  width: min(620px, calc(100vw - 32px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.dialog-plan > .dialog-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+}
+
+/* Said in words beside the number on the button, because a number counting down on its own
+   does not say what it will do when it reaches zero. */
+.dialog-countdown {
+  margin-top: 14px;
+  font-size: var(--font-size-xs);
+  color: var(--text-2);
+  text-align: right;
+}
+
+/* A labelled row in a dialog that asks for more than one thing. The label sits above rather
+   than beside its field: the values here are addresses and model names, which are long, and a
+   left column wide enough for "API key" leaves them nowhere to go. */
+.dialog-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-top: var(--space-xl);
+}
+
+.dialog-field-name {
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+/* An address the user cannot change, shown so that "which server is this" is answerable
+   without opening the source. Monospace because it is one. */
+.dialog-field-fixed {
+  font-family: var(--mono);
+  font-size: var(--font-size-xs);
+  color: var(--text-2);
+  word-break: break-all;
+}
+
+/* Wraps because a dialog may offer one button per destination — a repository with four
+   remotes puts four named buttons here, and a row that cannot wrap would push the last one
+   out of the panel. */
+.dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-md);
+  margin-top: var(--space-2xl);
+}
+
+/* The one field of a PromptDialog — a branch or tag name, so monospaced like the paths */
+.dialog-input {
+  width: 100%;
+  min-height: 30px;
+  margin-top: var(--space-lg);
+  padding: 5px var(--space-md);
+  border: 1px solid var(--control-boundary);
+  border-radius: var(--radius-compact);
+  background: var(--material-content-sunken);
+  font-family: var(--mono);
+  font-size: var(--font-size-sm);
+  outline: none;
+  transition:
+    background-color var(--motion-fast),
+    border-color var(--motion-fast),
+    box-shadow var(--motion-fast);
+}
+
+.dialog-field > .dialog-input {
+  margin-top: 0;
+}
+
+.dialog-input:focus {
+  border-color: var(--accent);
+  background: var(--material-content);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.dialog-input::placeholder {
+  color: var(--text-3);
+  opacity: 1;
+}
+
+@media (prefers-contrast: more) {
+  .dialog,
+  .dialog-input {
+    border-color: var(--border-strong);
+  }
+
+  .dialog {
+    box-shadow: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrim,
+  .dialog {
+    animation: none;
+  }
+
+  .dialog-input {
+    transition: none;
+  }
+}
+
+.dialog-note {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--font-size-xs);
+  line-height: 1.5;
+}
+
+.dialog-error {
+  margin: var(--space-md) 0 0;
+  color: var(--danger);
+  font-size: var(--font-size-sm);
+}
+
+.linklike {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-text);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}

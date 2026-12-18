@@ -1,0 +1,52 @@
+name: GitDash
+options:
+  createIntermediateGroups: true
+  deploymentTarget:
+    macOS: "27.0"
+configs:
+  Debug: debug
+  Release: release
+configFiles:
+  Debug: Config/Debug.xcconfig
+  Release: Config/Release.xcconfig
+packages:
+  Client:
+    path: Client
+  SwiftTerm:
+    url: https://github.com/migueldeicaza/SwiftTerm
+    # The terminal view. 1.99 is the 2.0 API; move to 2.0.0 when it ships.
+    exactVersion: 1.99.6
+targets:
+  GitDash:
+    type: application
+    platform: macOS
+    sources:
+      - path: App
+      - path: Features
+      - path: Shared
+    dependencies:
+      - package: Client
+        product: ClientCache
+      - package: Client
+        product: GitDashBinding
+      - package: SwiftTerm
+    info:
+      path: .generated/Info.plist
+      properties:
+        CFBundleDisplayName: GitDash
+        CFBundleIconFile: GitDash.icns
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        LSApplicationCategoryType: public.app-category.developer-tools
+        LSMultipleInstancesProhibited: true
+        NSPrincipalClass: NSApplication
+        # A folder dropped on the Dock icon becomes a place to look for repositories.
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Folder
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: None
+            LSItemContentTypes:
+              - public.folder
+    scheme:
+      testTargets: []

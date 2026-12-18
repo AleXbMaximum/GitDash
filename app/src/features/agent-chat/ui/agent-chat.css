@@ -1,0 +1,112 @@
+/* Per-repository agent transcript and composer. */
+
+.agent-log {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-lg) var(--space-xl);
+  background: var(--material-content);
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.agent-you {
+  align-self: flex-end;
+  width: fit-content;
+  max-width: min(82%, 760px);
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--border-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--border-soft));
+  border-radius: var(--radius-compact);
+  background: var(--accent-soft);
+  color: var(--text-1);
+  font-size: var(--font-size-sm);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.agent-said {
+  max-width: 880px;
+  font-size: var(--font-size-md);
+  line-height: 1.55;
+  color: var(--text-1);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.agent-thought {
+  max-width: 880px;
+  padding: 0 0 0 var(--space-md);
+  border: 0;
+  border-left: 2px solid var(--border-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-2);
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.agent-step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-width: 0;
+  max-width: 880px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--mono);
+  font-size: var(--font-size-xs);
+  color: var(--text-2);
+}
+
+.agent-step-tool { flex: none; font-weight: 500; color: var(--text-1); }
+.agent-step-target { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.agent-step-state { flex: none; font-size: var(--font-size-xs); }
+.agent-step-running { color: var(--text-2); }
+.agent-step-done { color: var(--c-green); }
+.agent-step-failed { color: var(--c-red); }
+.agent-note {
+  max-width: 880px;
+  font-size: var(--font-size-xs);
+  color: var(--text-2);
+}
+
+.agent-error {
+  max-width: 880px;
+  padding: var(--space-sm) var(--space-md);
+  border: 0;
+  border-left: 2px solid var(--c-red);
+  border-radius: 0;
+  background: var(--material-content);
+  background: color-mix(in srgb, var(--c-red) 9%, var(--material-content));
+  color: var(--text-1);
+  font-size: var(--font-size-sm);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.agent-foot {
+  max-width: 880px;
+  font-size: var(--font-size-xs);
+  color: var(--text-2);
+}
+
+/* The agent prompt is prose, not a commit message, so it drops the composer's monospace. */
+.agent-input {
+  font-family: inherit;
+  font-size: var(--font-size-md);
+}
+
+@media (max-width: 680px) {
+  .agent-log {
+    gap: var(--space-xl);
+    padding: 14px var(--space-xl) 20px;
+  }
+
+  .agent-you {
+    max-width: 92%;
+  }
+}

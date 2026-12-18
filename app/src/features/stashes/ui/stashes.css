@@ -1,0 +1,101 @@
+/* Stash inventory and selected-entry presentation. */
+.stash-list {
+  flex: none;
+  max-height: 45%;
+  padding: 0;
+  overflow: auto;
+  border-bottom: 1px solid var(--border-soft);
+  background: var(--material-content);
+}
+
+.stash {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding: var(--space-md) var(--space-xl);
+  border: 0;
+  border-bottom: 1px solid var(--border-soft);
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: background var(--motion-fast);
+}
+
+.stash + .stash { margin-top: 0; }
+
+.stash:hover { background: var(--material-control-hover); }
+.stash-active,
+.stash-active:hover {
+  border-color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 36%, var(--border-soft));
+  background: var(--accent-soft);
+  background: color-mix(in srgb, var(--accent) 11%, var(--material-content));
+}
+
+.stash-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  min-width: 0;
+}
+
+.stash-ref {
+  font-family: var(--mono);
+  padding: 1px 5px;
+  border-radius: var(--radius-pill);
+  background: var(--material-content);
+  background: color-mix(in srgb, var(--c-purple) 12%, var(--material-content));
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--c-purple);
+  flex: none;
+}
+
+.stash-message {
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stash-date {
+  font-size: var(--font-size-xs);
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+  flex: none;
+}
+
+.stash-files {
+  font-size: var(--font-size-xs);
+  line-height: 1.35;
+  color: var(--text-2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 55%;
+}
+
+@media (max-width: 680px) {
+  .stash-list {
+    padding-inline: 0;
+  }
+
+  .stash {
+    border-radius: 0;
+  }
+
+  .stash-files {
+    max-width: 42%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stash {
+    transition: none;
+  }
+
+}

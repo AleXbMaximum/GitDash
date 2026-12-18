@@ -1,0 +1,247 @@
+/* ---------------------------------------------------------- change list -- */
+
+/* flex: 1 so the list takes whatever the commit box below it leaves, which is what
+   pins that box to the bottom edge instead of letting it float under a short list. */
+.changes {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: 100%;
+  min-height: 0;
+  background: var(--material-content);
+}
+
+.changes-list {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.changes-clean {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-2xl);
+  color: var(--text-2);
+  font-size: var(--font-size-md);
+  line-height: 1.35;
+}
+
+/* ---------------------------------------------------------------- Diff -- */
+
+/* One file's section in the diff pane */
+.diff-file + .diff-file {
+  border-top: 1px solid var(--border-soft);
+}
+
+/* Sticky, so while scrolling through a long body the filename it belongs to stays put.
+   Each next file's header pushes the previous one away — the browser does this for free */
+.diff-file-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--layer-sticky);
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: 5px var(--space-lg);
+  background: var(--material-content);
+  border-bottom: 1px solid var(--border-soft);
+  font-size: var(--font-size-sm);
+  line-height: 1.35;
+}
+
+.diff-file-active .diff-file-header {
+  background: var(--accent-soft);
+  background: color-mix(in srgb, var(--accent) 10%, var(--material-content));
+}
+
+.diff-file-name {
+  font-family: var(--mono);
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  /* Deep paths truncate from the head, not the tail — the filename matters more than how
+     many directories deep it sits. isolate is here for the same reason as in .root-path */
+  direction: rtl;
+  unicode-bidi: isolate;
+  text-align: left;
+}
+
+/* Exact-path discard plans use a bounded scroll so a directory confirmation names every
+   frozen descendant without growing beyond the detail sheet. */
+.discard-operation {
+  display: grid;
+  gap: var(--space-lg);
+}
+
+.discard-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  color: var(--text-2);
+  font-size: var(--font-size-md);
+  line-height: 1.35;
+}
+
+.discard-operation p {
+  margin: 0;
+}
+
+.discard-operation-paths {
+  display: grid;
+  max-height: min(320px, 45vh);
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-compact);
+  background: var(--material-content);
+  list-style: none;
+}
+
+.discard-operation-paths li {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) minmax(220px, 1fr);
+  gap: var(--space-xl);
+  padding: var(--space-sm) var(--space-md);
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--text-2);
+  font-size: var(--font-size-sm);
+  line-height: 1.35;
+}
+
+.discard-operation-paths li:last-child {
+  border-bottom: 0;
+}
+
+.discard-operation-paths code {
+  overflow: hidden;
+  color: var(--text-1);
+  direction: rtl;
+  font-family: var(--mono);
+  text-align: left;
+  text-overflow: ellipsis;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+}
+
+.discard-operation-safety {
+  color: var(--text-2);
+}
+
+.discard-operation-warning {
+  color: var(--c-orange);
+}
+
+.discard-recoveries {
+  display: flex;
+  flex: 0 1 auto;
+  max-height: 42%;
+  min-height: 0;
+  flex-direction: column;
+  border-bottom: 1px solid var(--border-soft);
+  background: var(--material-content);
+}
+
+.discard-recovery-loading {
+  color: var(--text-2);
+  font-size: var(--font-size-xs);
+}
+
+.discard-recovery-error {
+  padding: var(--space-sm) var(--space-lg);
+  color: var(--c-orange);
+  font-size: var(--font-size-xs);
+  line-height: 1.35;
+}
+
+.discard-recovery-list {
+  display: grid;
+  gap: 0;
+  min-height: 0;
+  padding: 0;
+  overflow: auto;
+}
+
+.discard-recovery {
+  display: grid;
+  gap: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  border: 0;
+  border-bottom: 1px solid var(--border-soft);
+  border-radius: 0;
+  background: transparent;
+}
+
+.discard-recovery-details {
+  display: grid;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+
+.discard-recovery-metadata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-xl);
+  color: var(--text-2);
+  font-size: var(--font-size-xs);
+  line-height: 1.35;
+}
+
+.discard-recovery-metadata code,
+.discard-recovery-paths code {
+  font-family: var(--mono);
+}
+
+.discard-recovery-sealed {
+  color: var(--c-green);
+}
+
+.discard-recovery-unsealed {
+  color: var(--c-orange);
+}
+
+.discard-recovery-paths {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.discard-recovery-paths li {
+  min-width: 0;
+  max-width: 100%;
+  padding: 1px 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-1);
+  font-size: var(--font-size-xs);
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.discard-recovery-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+}
+
+@media (max-width: 680px) {
+  .discard-operation-paths li {
+    grid-template-columns: 1fr;
+    gap: var(--space-xs);
+  }
+
+  .discard-recovery-list {
+    padding-inline: 0;
+  }
+}

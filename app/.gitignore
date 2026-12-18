@@ -1,0 +1,9 @@
+node_modules/
+dist/
+
+# The engine binary, built from core/ by npm run engine
+src-tauri/binaries/
+
+# Rust build output and the schemas Tauri generates
+src-tauri/target/
+src-tauri/gen/

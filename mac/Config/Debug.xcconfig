@@ -1,0 +1,8 @@
+#include "Base.xcconfig"
+SWIFT_OPTIMIZATION_LEVEL = -Onone
+DEBUG_INFORMATION_FORMAT = dwarf
+// Development builds read their data folder and starting folder from the environment, so that
+// they never touch the user's own settings or repositories (App/Startup.swift).
+SWIFT_ACTIVE_COMPILATION_CONDITIONS = $(inherited) DEBUG DEVELOPMENT_FOLDERS
+// One executable, so that the build script's signature covers all of it.
+ENABLE_DEBUG_DYLIB = NO
