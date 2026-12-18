@@ -1,4 +1,5 @@
 [package]
+license-file.workspace = true
 name = "gitdash-bridge"
 description = "The Mac app's way into the shared client: starts it, passes intents in and patches out"
 version.workspace = true

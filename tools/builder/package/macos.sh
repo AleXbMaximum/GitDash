@@ -26,6 +26,7 @@ stage=$(mktemp -d "$out/.dmg.XXXXXXXX")
 trap 'rm -rf "$stage"' EXIT
 mkdir "$stage/image"
 ditto --noextattr --noqtn "$app" "$stage/image/GitDash.app"
+cp LICENSE "$stage/image/LICENSE.txt"
 ln -s /Applications "$stage/image/Applications"
 codesign --verify --deep --strict "$stage/image/GitDash.app"
 diskutil image create from --volumeName GitDash --format UDZO "$stage/image" "$stage/GitDash.dmg"

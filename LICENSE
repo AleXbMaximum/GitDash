@@ -1,0 +1,76 @@
+GitDash Noncommercial Share-Alike License 1.0
+
+Copyright (c) 2026 AleXbMaximum
+Original project: https://github.com/AleXbMaximum/GitDash
+Original 2.0.0 source: https://github.com/AleXbMaximum/GitDash/tree/v2.0.0
+
+1. Scope and permission
+
+"GitDash" means the original software, documentation and assets in this
+project, including its desktop applications and command-line tools. A
+"covered version" means GitDash or a work that modifies, adapts or
+incorporates any copyrightable part of GitDash.
+
+Subject to the conditions below, the copyright holders grant you a worldwide,
+royalty-free, nonexclusive license to use, copy, study, modify and distribute
+covered versions in source or executable form for noncommercial purposes only.
+Each recipient receives these permissions directly from the copyright
+holders under this same license.
+
+2. No commercial use
+
+You may not use a covered version for commercial advantage, compensation,
+revenue or business operations. This prohibits sales, paid hosting, use
+in a paid product or service, use for paid client work, and internal use
+in a for-profit business, even if no fee is charged for GitDash itself.
+Publishing source code does not make commercial use permissible.
+
+3. Public source and identical terms
+
+If you give a copy of a covered version to anyone else, or let others use
+its functionality over a network, you must do all of the following by the
+time you first do so, and for as long as you continue to do so.
+
+  a. Make the complete corresponding source of that exact version publicly
+     available, free of charge, without registration, under this license
+     in full and without additional restrictions. This applies to all
+     modifications and additions that form part of the covered version.
+
+  b. Provide a prominent working link to that source with every copy and
+     through any network interface that offers the functionality. For an
+     unchanged version you may link to the matching public upstream source.
+
+  c. Include this license and the copyright and attribution notices. Clearly
+     identify any changes you made and the dates of those changes. Do not
+     imply that the original author endorses your version.
+
+"Complete corresponding source" is the preferred editable form for making
+changes, including the files, build scripts, dependency specifications and
+instructions needed to build and run the covered version. Generally available
+development tools and system components need not be included. Do not publish
+credentials or private user data.
+
+You may make private noncommercial changes without publishing them while
+you alone use the result. The source requirements apply as soon as you
+share the result or provide others with network access to its functionality.
+
+4. Independent work and third-party components
+
+Repositories, files and other independent works you manage with GitDash
+remain yours. Merely using GitDash on them does not subject them to this
+license or require their publication.
+
+Third-party components remain under their own licenses. This license does
+not change those terms. See THIRD_PARTY_NOTICES.txt. No trademark rights
+are granted. Nothing here limits rights you already have under applicable
+law without permission from a copyright holder.
+
+5. Compliance and disclaimer
+
+The permissions above automatically end if you violate these conditions.
+Rights not granted here are reserved by the copyright holders.
+
+To the extent permitted by law, GitDash is provided as is, without warranty
+of any kind, including warranties of merchantability, fitness for a particular
+purpose and noninfringement. The copyright holders and contributors are not
+liable for losses or damages arising from use of GitDash.

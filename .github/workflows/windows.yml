@@ -42,6 +42,8 @@ jobs:
             $built = Get-FileHash "app/src-tauri/target/release/$name"
             if ($installed.Hash -ne $built.Hash) { throw "Installed $name differs from the build" }
           }
+          $license = Get-FileHash (Join-Path $dest 'LICENSE.txt')
+          if ($license.Hash -ne (Get-FileHash LICENSE).Hash) { throw 'License differs' }
           $notices = Get-FileHash (Join-Path $dest 'THIRD_PARTY_NOTICES.txt')
           if ($notices.Hash -ne (Get-FileHash THIRD_PARTY_NOTICES.txt).Hash) { throw 'Notices differ' }
           & "$dest/gitdash-engine.exe" --help

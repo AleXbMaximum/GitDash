@@ -2,6 +2,8 @@
 
 A useful bug report includes the GitDash version, OS, Git version, expected result and the smallest steps that reproduce the problem. Replace real repository names, paths and remotes with examples. Use a [private report](SECURITY.md) for security issues.
 
+Contribute only work you have the right to share under the [GitDash Noncommercial Share-Alike License](LICENSE). By submitting a contribution for inclusion, you offer it under those terms. Keep third-party notices intact.
+
 ## Development
 
 Start with [the toolchain for your platform](README.md#build-from-source). From the repository root, prepare the engine sidecar and run the full check suite.

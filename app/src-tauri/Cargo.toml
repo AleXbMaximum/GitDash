@@ -1,4 +1,5 @@
 [package]
+license-file.workspace = true
 name = "gitdash-app"
 description = "GitDash — manage local git repositories in bulk"
 version.workspace = true

@@ -13,6 +13,7 @@ default-members = ["shared/rules", "shared/client", "shared/adapters", "app/src-
 exclude = ["core"]
 
 [workspace.package]
+license-file = "LICENSE"
 version = "2.0.0"
 edition = "2021"
 rust-version = "1.93"

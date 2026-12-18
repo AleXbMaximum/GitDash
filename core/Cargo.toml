@@ -1,6 +1,7 @@
 [package]
 name = "gitdash"
 version = "2.0.0"
+license-file = "../LICENSE"
 edition = "2021"
 description = "Recursively scan and manage git repositories in bulk — the engine behind GitDash.app, and a standalone CLI"
 

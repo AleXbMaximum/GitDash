@@ -17,6 +17,8 @@
 
 GitDash scans folders of local Git repositories and brings their status into one window. Filter a workspace, review a diff, then pull or push the repositories you selected. The SwiftUI app for macOS, Tauri app for Windows and standalone CLI share a Rust engine.
 
+**For noncommercial use only.** GitDash is source-available. If you share a version or offer its functionality over a network, you must publish its complete corresponding source under the [same license](LICENSE). This includes forks and modified builds.
+
 ## Download
 
 Install [Git](https://git-scm.com/downloads) first. Both installers include the GitDash engine. You can browse local changes without a GitHub account.
@@ -101,5 +103,9 @@ Install Rust 1.93 or newer, Node.js 24 and Git. Run `npm ci --prefix app` from t
 | Windows x64 | MSVC C++ build tools, Windows SDK, CMake, NASM and WebView2 | `.\builder.bat package` |
 
 The package commands use only this checkout and its toolchain. Find the resulting installers in `tools/builder/out/installers/`.
+
+## License
+
+Copyright © 2026 AleXbMaximum. The [GitDash Noncommercial Share-Alike License 1.0](LICENSE) prohibits commercial use, including paid client work and internal use in a for-profit business. You can study and modify GitDash for private noncommercial use. Sharing a version requires public source, the same license and a clear record of changes. These conditions apply to GitDash itself. Your own repositories stay private unless you choose to share them.
 
 [Contributing and tests](CONTRIBUTING.md) · [Architecture](ARCHITECTURE.md) · [Security reports](SECURITY.md) · [Third-party notices](THIRD_PARTY_NOTICES.txt)

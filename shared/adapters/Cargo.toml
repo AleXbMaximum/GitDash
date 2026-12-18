@@ -1,4 +1,5 @@
 [package]
+license-file.workspace = true
 name = "gitdash-adapters"
 description = "GitDash's reach into processes, files, the network and the operating system"
 version.workspace = true

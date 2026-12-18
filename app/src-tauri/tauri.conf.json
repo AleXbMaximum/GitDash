@@ -41,8 +41,12 @@
     ],
     "category": "DeveloperTool",
     "externalBin": ["binaries/gitdash-engine"],
-    "resources": { "../../THIRD_PARTY_NOTICES.txt": "THIRD_PARTY_NOTICES.txt" },
-    "copyright": "Copyright © 2026 GitDash contributors",
+    "licenseFile": "../../LICENSE",
+    "resources": {
+      "../../LICENSE": "LICENSE.txt",
+      "../../THIRD_PARTY_NOTICES.txt": "THIRD_PARTY_NOTICES.txt"
+    },
+    "copyright": "Copyright © 2026 AleXbMaximum",
     "publisher": "AleXbMaximum",
     "shortDescription": "Manage local git repositories in bulk",
     "longDescription": "Scan every git repository under a folder, group them, and pull or push in bulk.",

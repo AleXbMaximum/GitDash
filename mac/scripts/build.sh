@@ -98,6 +98,7 @@ build_xcode() {
     -destination 'platform=macOS,arch=arm64' \
     -skipPackagePluginValidation CODE_SIGNING_ALLOWED=NO ${=GITDASH_XCODEBUILD_ARGS:-} build \
     | grep -E '(error|warning): |\*\* BUILD' | grep -v 'built for newer'
+  cp "$repo/LICENSE" "$(app_path "${1:-debug}")/Contents/Resources/LICENSE.txt"
   cp "$repo/THIRD_PARTY_NOTICES.txt" "$(app_path "${1:-debug}")/Contents/Resources/"
   cp "$engine_target_dir/release/gitdash" "$(app_path "${1:-debug}")/Contents/MacOS/gitdash-engine"
 }

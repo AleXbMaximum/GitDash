@@ -1,4 +1,5 @@
 [package]
+license-file.workspace = true
 name = "gitdash-client"
 description = "GitDash's state and use cases, behind ports; no framework, process or network"
 version.workspace = true
